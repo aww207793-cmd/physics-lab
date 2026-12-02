@@ -1,0 +1,654 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>مختبر الفيزياء التفاعلي</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@600;800&display=swap">
+<style>
+/* Concept: a bench-top lab. Header + experiment list on the right, procedure beside a live bench. */
+:root{
+  --bg:#f2f5f7; --panel:#ffffff; --ink:#13222c; --mute:#5b6c78; --line:#d5dee4;
+  --accent:#0a7a74; --accent-ink:#ffffff; --q:#c8372d; --ok:#1f8a4c; --warn:#b7791f;
+  --plate-p:#d1432f; --plate-n:#2563a8; --metal:#9fb0bb; --glass:#8fd0e6;
+  --font-d:'Noto Kufi Arabic','Segoe UI',Tahoma,sans-serif;
+  --font-b:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e171d; --panel:#16232b; --ink:#e6eef2; --mute:#93a6b2; --line:#26373f;
+  --accent:#3cc4bb; --accent-ink:#06211f; --q:#ff7b6e; --ok:#58d28a; --warn:#f0b955;
+  --plate-p:#ff7a62; --plate-n:#6aa8f0; --metal:#6f8593; --glass:#2f6e86; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e171d; --panel:#16232b; --ink:#e6eef2; --mute:#93a6b2; --line:#26373f;
+  --accent:#3cc4bb; --accent-ink:#06211f; --q:#ff7b6e; --ok:#58d28a; --warn:#f0b955;
+  --plate-p:#ff7a62; --plate-n:#6aa8f0; --metal:#6f8593; --glass:#2f6e86; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.8 var(--font-b);
+  padding-block:0 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:none;margin:0;direction:rtl}
+header{padding-block:22px 10px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
+h1{font:800 26px/1.3 var(--font-d);margin:0}
+.sub{color:var(--mute);font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.navwrap{grid-column:2;grid-row:1;min-width:0}main{grid-column:1;grid-row:1}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}.navwrap,main{grid-column:1}.navwrap{grid-row:1}main{grid-row:2}}
+nav{direction:rtl;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;max-height:78vh;overflow:auto}
+nav h3{font:600 12px var(--font-b);color:var(--mute);margin:10px 6px 4px;letter-spacing:.04em}
+nav button{display:flex;gap:8px;width:100%;text-align:start;background:none;border:0;color:var(--ink);font:inherit;font-size:14px;line-height:1.5;padding:8px 10px;border-radius:7px;cursor:pointer}
+nav button:hover{background:var(--bg)}
+nav button[aria-current="true"]{background:var(--accent);color:var(--accent-ink)}
+nav button[disabled]{opacity:.45;cursor:default}
+nav .tag{margin-inline-start:auto;font-size:11px;white-space:nowrap}
+#navtoggle{display:none;width:100%;align-items:center;justify-content:space-between;gap:8px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:600 15px var(--font-b);cursor:pointer}
+#navtoggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:860px){#navtoggle{display:flex}#nav{display:none;margin-top:8px;max-height:65vh}#nav.open{display:block}}
+main{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.q{font:600 18px/1.7 var(--font-b);color:var(--q);margin:0 0 12px}
+h2{font:800 17px var(--font-d);color:var(--accent);margin:16px 0 6px}
+.body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;margin-top:14px}
+@media(max-width:860px){.body{grid-template-columns:minmax(0,1fr)}}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tool{border:1.5px dashed var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;line-height:1.5;padding:6px 12px;border-radius:999px;cursor:pointer}
+.tool.on{border:1.5px solid var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--panel))}
+.tool.on::before{content:"✓ ";color:var(--ok)}
+.prog{font-size:13px;color:var(--mute);margin-top:6px}
+ol.steps{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ol.steps li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:8px 10px;border-radius:8px;background:var(--bg);opacity:.55}
+ol.steps li.cur{opacity:1;outline:2px solid var(--accent)}
+ol.steps li.done{opacity:1}
+ol.steps .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;margin-top:4px}
+ol.steps li.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.bench{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;position:relative;min-height:300px}
+.bench svg{display:block;width:100%;height:auto;max-height:420px}
+.lock{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);padding:20px;background:color-mix(in srgb,var(--bg) 92%,transparent);border-radius:10px;z-index:2}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;font:500 14px var(--font-b);padding:8px 14px;border-radius:8px;cursor:pointer}
+.btn.alt{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn:focus-visible,.tool:focus-visible,nav button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ctl label{font-size:14px;display:flex;gap:8px;align-items:center}
+input[type=range]{width:180px;accent-color:var(--accent)}
+.read{font:600 14px var(--font-b);font-variant-numeric:tabular-nums;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.concl{margin-top:16px;border-top:2px solid var(--ok);padding-top:6px}
+.concl[hidden]{display:none}
+.wire.bad{stroke:var(--q);stroke-dasharray:7 5}
+.wmsg{display:grid;gap:4px;margin-top:10px;font-size:14px;line-height:1.6}
+.wmsg .m.ok{color:var(--ok)}.wmsg .m.err{color:var(--q);font-weight:500}.wmsg .m.info{color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+svg text{font-family:var(--font-b);fill:var(--ink)}
+.t-mute{fill:var(--mute)!important}
+.wire{stroke:var(--ink);stroke-width:2;fill:none}
+.lamp-on{fill:#ffd23f}.lamp-off{fill:var(--panel)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="wrap">
+<header><h1>مختبر الفيزياء التفاعلي</h1><span class="sub">السادس العلمي · أنشطة وتجارب الكتاب · نموذج أولي</span></header>
+<div class="layout">
+<div class="navwrap"><button id="navtoggle" aria-expanded="false"><span id="navlabel">قائمة التجارب</span><span>▾</span></button><nav id="nav" aria-label="قائمة التجارب"></nav></div>
+<main><div class="card" id="exp"></div></main>
+</div></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const EXPS=[];
+const PENDING=[];
+let curExp=null;
+function renderNav(){
+  const nav=$('#nav');nav.innerHTML='';
+  let last='';
+  const add=(ch,label,i,off)=>{
+    if(ch!==last){const h=document.createElement('h3');h.textContent=ch;nav.appendChild(h);last=ch}
+    const b=document.createElement('button');
+    b.innerHTML='<span>'+label+'</span>'+(off?'<span class="tag">قريباً</span>':'');
+    if(off)b.disabled=true;else{b.onclick=()=>open(i);b.setAttribute('aria-current',String(curExp===i))}
+    nav.appendChild(b)};
+  const all=[];
+  EXPS.forEach((e,i)=>all.push([e.ch,e.nav,i,false]));
+  PENDING.forEach(p=>all.push([p[0],p[1],-1,true]));
+  const order=[...new Set(all.map(a=>a[0]))];
+  order.forEach(ch=>all.filter(a=>a[0]===ch).forEach(a=>add(...a)));
+}
+function open(i){
+  curExp=i;renderNav();const nv=$('#nav');nv.classList.remove('open');$('#navtoggle').setAttribute('aria-expanded','false');$('#navlabel').textContent=EXPS[i].ch+' · '+EXPS[i].nav;
+  const e=EXPS[i],box=$('#exp');
+  box.innerHTML=
+   '<p class="q">'+e.q+'</p>'+
+   '<h2>أدوات النشاط :</h2><div class="tools" id="tools"></div><div class="prog" id="tprog"></div>'+
+   '<div class="body"><div><h2>خطوات النشاط :</h2><ol class="steps" id="steps"></ol></div>'+
+   '<div><div class="bench" id="bench"><div class="lock" id="lock">اختر كل الأدوات من القائمة لتجهيز الطاولة</div>'+
+   '<div id="sim"></div></div></div></div>'+
+   (e.concl?'<div class="concl" id="concl"><h2>الاستنتاج :</h2><div>'+e.concl+'</div></div>':'')+
+   '<p class="note">'+(e.note||'')+'</p>';
+  const got=new Set(),tools=$('#tools');
+  e.tools.forEach((t,k)=>{
+    const b=document.createElement('button');b.className='tool';b.textContent=t;
+    b.onclick=()=>{got.add(k);b.classList.add('on');$('#tprog').textContent=got.size+' / '+e.tools.length;
+      if(got.size===e.tools.length){$('#lock').hidden=true;$('#tprog').textContent='الأدوات جاهزة على الطاولة. ابدأ بالخطوة الأولى.'}};
+    tools.appendChild(b)});
+  $('#tprog').textContent='0 / '+e.tools.length;
+  if(!e.tools.length){$('#lock').hidden=true;$('#tprog').textContent=''}
+  const ol=$('#steps');let cur=0;
+  const lis=e.steps.map((s,k)=>{const li=document.createElement('li');
+    li.innerHTML='<span class="dot"></span><span>'+s+'</span>';ol.appendChild(li);return li});
+  const paint=()=>lis.forEach((li,k)=>{li.className=k<cur?'done':k===cur?'cur':'';
+    li.firstChild.textContent=k<cur?'✓':''});
+  const listeners=[];
+  const api={cur:()=>cur,
+    done(k){if(k!==cur)return;cur++;paint();listeners.forEach(f=>f());
+      },
+    onStep(f){listeners.push(f)}};
+  paint();
+  e.build($('#sim'),api);
+}
+function mkWiring(svg,getT,change){
+  const W=[];let drag=null;const o={W,bad:new Set()};
+  const pt=e=>{const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return{x:(e.clientX-r.left)*vb.width/r.width,y:(e.clientY-r.top)*vb.height/r.height}};
+  const near=p=>{const T=getT();let best=null,bd=20;for(const k in T){const d=Math.hypot(T[k].x-p.x,T[k].y-p.y);if(d<bd){bd=d;best=k}}return best};
+  svg.addEventListener('pointerdown',e=>{
+    const wi=e.target.dataset&&e.target.dataset.w;
+    if(wi!==undefined&&wi!==''){W.splice(+wi,1);change();return}
+    const k=near(pt(e));if(k){drag={from:k,p:pt(e)};svg.setPointerCapture(e.pointerId);change()}});
+  svg.addEventListener('pointermove',e=>{if(drag){drag.p=pt(e);change()}});
+  svg.addEventListener('pointerup',e=>{if(!drag)return;const k=near(pt(e)),f=drag.from;
+    if(k&&k!==f&&!W.some(w=>(w[0]===f&&w[1]===k)||(w[0]===k&&w[1]===f)))W.push([f,k]);
+    drag=null;change()});
+  o.str=T=>{let s='';
+    const pth=(a,b)=>{const k=70;return 'M'+a.x+' '+a.y+'C'+(a.x+(a.dx||0)*k)+' '+(a.y+(a.dy||0)*k)+' '+(b.x+(b.dx||0)*k)+' '+(b.y+(b.dy||0)*k)+' '+b.x+' '+b.y};
+    W.forEach((w,i)=>{const d=pth(T[w[0]],T[w[1]]);
+      s+='<path d="'+d+'" class="wire'+(o.bad.has(i)?' bad':'')+'" pointer-events="none"/><path d="'+d+'" data-w="'+i+'" stroke="transparent" stroke-width="18" fill="none" style="cursor:pointer"/>'});
+    if(drag){const a=T[drag.from];s+='<path d="M'+a.x+' '+a.y+'L'+drag.p.x+' '+drag.p.y+'" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="5 4" fill="none" pointer-events="none"/>'}
+    for(const k in T){const t=T[k];s+='<circle cx="'+t.x+'" cy="'+t.y+'" r="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="3" style="cursor:crosshair"/>'+
+      (t.l?'<text x="'+t.x+'" y="'+(t.y+((t.dy||0)>0?26:-14))+'" text-anchor="middle" font-size="13" font-weight="600">'+t.l+'</text>':'')}
+    return s};
+  o.clearBad=()=>{[...o.bad].sort((a,b)=>b-a).forEach(i=>W.splice(i,1));o.bad=new Set();change()};
+  o.clearAll=()=>{W.length=0;o.bad=new Set();change()};
+  return o}
+function msgs(box,list){const seen=new Set();box.innerHTML=list.filter(m=>!seen.has(m[1])&&seen.add(m[1])).map(m=>'<div class="m '+m[0]+'">'+(m[0]==='ok'?'✓ ':m[0]==='err'?'✕ ':'• ')+m[1]+'</div>').join('')}
+function svgEl(w,h,inner){return '<svg viewBox="0 0 '+w+' '+h+'" role="img" xmlns="http://www.w3.org/2000/svg">'+inner+'</svg>'}
+function gauge(cx,cy,r,val,max,label){
+  const ang=-50+100*Math.min(1,val/max),rad=a=>a*Math.PI/180;
+  const x=cx+r*0.92*Math.sin(rad(ang)),y=cy-r*0.92*Math.cos(rad(ang));
+  let t='';for(let i=0;i<=6;i++){const a=rad(-50+100*i/6);
+    t+='<line x1="'+(cx+r*.84*Math.sin(a))+'" y1="'+(cy-r*.84*Math.cos(a))+'" x2="'+(cx+r*Math.sin(a))+'" y2="'+(cy-r*Math.cos(a))+'" stroke="var(--mute)" stroke-width="1.5"/>'}
+  return '<g><rect x="'+(cx-70)+'" y="'+(cy-r-18)+'" width="140" height="'+(r+46)+'" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>'+t+
+   '<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="var(--q)" stroke-width="3" stroke-linecap="round" style="transition:all .35s"/>'+
+   '<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="var(--ink)"/><text x="'+cx+'" y="'+(cy+24)+'" text-anchor="middle" font-size="16" font-weight="600">'+label+'</text>'+
+   '<text x="'+(cx+58)+'" y="'+(cy+16)+'" font-size="14" text-anchor="middle">+</text><text x="'+(cx-58)+'" y="'+(cy+16)+'" font-size="14" text-anchor="middle">−</text></g>'}
+function mk(html){const d=document.createElement('div');d.innerHTML=html;return d}
+
+
+/* ---------- المتسعة: ثلاثة أنشطة، أزرار ---------- */
+function capSim(mode){return (host,api)=>{
+  const dz=mode==='dielectric';
+  const S={bat:false,charged:!dz,volt:false,A:1,d:1,s:0,k:3};
+  const V0=6,svg=mk(''),ctl=mk('<div class="ctl"></div>');
+  host.appendChild(svg);host.appendChild(ctl);const c=ctl.firstChild;
+  const keff=()=>1+(S.k-1)*S.s;
+  const dV=()=>S.bat?V0:S.charged?V0*S.d/S.A/keff():0;
+  const Crel=()=>keff()*S.A/S.d;
+  function draw(){
+    const H=150,top=170,x1=230,w=14,gap=90*S.d,x2=x1+w+gap,y2=top+(1-S.A)*H,b2=y2+H;let o='';
+    if(dz){const sy=top-(1-S.s)*(H+14);
+      o+='<rect x="'+(x1+w+4)+'" y="'+sy+'" width="'+(gap-8)+'" height="'+H+'" fill="var(--glass)" stroke="var(--ink)" opacity=".88" rx="3"/><text x="'+(x1+w+gap/2)+'" y="'+(sy+H/2+5)+'" text-anchor="middle" font-size="15" font-weight="600">k = '+S.k+'</text>';
+      o+='<rect x="60" y="45" width="90" height="50" rx="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="105" y="76" text-anchor="middle" font-size="15">بطارية</text>';
+      if(S.bat)o+='<path class="wire" d="M140 95V190H'+x1+'M70 95V425H'+(x2+w/2)+'V'+b2+'"/>'}
+    if(S.volt)o+='<path class="wire" d="M170 300V190H'+x1+'M80 300V425H'+(x2+w/2)+'"/>';
+    o+='<rect x="'+x1+'" y="'+top+'" width="'+w+'" height="'+H+'" fill="var(--metal)" stroke="var(--plate-p)" stroke-width="3"/><rect x="'+x2+'" y="'+y2+'" width="'+w+'" height="'+H+'" fill="var(--metal)" stroke="var(--plate-n)" stroke-width="3"/>';
+    if(S.charged)for(let i=0;i<5;i++){o+='<text x="'+(x1-16)+'" y="'+(top+24+i*28)+'" font-size="18" fill="var(--plate-p)" font-weight="700">+</text>';const yy=y2+24+i*28;if(yy<b2)o+='<text x="'+(x2+w+5)+'" y="'+yy+'" font-size="18" fill="var(--plate-n)" font-weight="700">−</text>'}
+    o+=gauge(125,325,62,S.volt?dV():0,12,'V');
+    o+='<text x="370" y="60" font-size="17" font-weight="600">'+(S.volt?'ΔV = '+dV().toFixed(1)+' V':'ΔV = ؟')+'</text>';
+    if(S.charged)o+='<text x="370" y="92" font-size="15" class="t-mute">C = Q/ΔV'+(S.volt?'  ≈ '+Crel().toFixed(2)+' C₀':'')+'</text>';
+    if(dz&&S.s>0)o+='<text x="370" y="122" font-size="14" class="t-mute">ΔV_k = ΔV / k</text>';
+    if(mode==='area')o+='<text x="'+(x2+w/2)+'" y="'+(b2+52)+'" font-size="13" class="t-mute" text-anchor="middle">'+(S.A>=1?'A':Math.round(S.A*100)+'% A')+'</text>';
+    if(mode==='distance')o+='<path d="M'+(x1+w)+' 150H'+x2+'" stroke="var(--ink)"/><text x="'+(x1+w+gap/2)+'" y="142" text-anchor="middle" font-size="15">'+(S.d<1?'½d':'d')+'</text>';
+    svg.innerHTML=svgEl(600,440,o);
+  }
+  const btn=(t,cb)=>{const b=document.createElement('button');b.className='btn';b.textContent=t;b.onclick=cb;c.appendChild(b);return b};
+  const rng=(lab,min,max,step,val,on)=>{const l=document.createElement('label');l.innerHTML=lab+' <input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'">';
+    const inp=l.querySelector('input');inp.oninput=()=>{on(+inp.value);draw();gate()};c.appendChild(l);return inp};
+  const ctrls=[];
+  if(dz){
+    ctrls.push([0,btn('وصّل البطارية',()=>{S.bat=S.charged=true;api.done(0);draw()})]);
+    ctrls.push([1,btn('افصل البطارية',()=>{S.bat=false;api.done(1);draw()})]);
+    ctrls.push([2,btn('اربط الفولتميتر',()=>{S.volt=true;api.done(2);draw()})]);
+    const sel=document.createElement('label');sel.innerHTML='ثابت العزل k <select id="kk"><option>2</option><option selected>3</option><option>5</option></select>';c.appendChild(sel);sel.querySelector('select').onchange=e=>{S.k=+e.target.value;draw()};
+    ctrls.push([3,rng('إدخال اللوح العازل',0,1,0.02,0,v=>{S.s=v;if(v>=1)api.done(3)})]);
+  }else{
+    ctrls.push([0,btn('اربط الفولتميتر',()=>{S.volt=true;api.done(0);draw()})]);
+    ctrls.push([1,btn('سجّل القراءة',()=>{api.done(1)})]);
+    const on=v=>{if(v<=0.5){api.done(2);api.done(3)}};
+    ctrls.push([2,mode==='area'?rng('إزاحة إحدى الصفيحتين جانباً',0.5,1,0.05,1,v=>{S.A=v;on(v)}):rng('تقريب الصفيحتين',0.5,1,0.05,1,v=>{S.d=v;on(v)})]);
+  }
+  const rd=document.createElement('span');rd.className='read';c.appendChild(rd);
+  function gate(){ctrls.forEach(([k,el])=>{el.disabled=!(api.cur()===k||(api.cur()>=4&&el.type==='range'))});rd.textContent=S.volt?'قراءة الفولتميتر: '+dV().toFixed(1)+' V':'الفولتميتر غير مربوط'}
+  api.onStep(()=>{gate();draw()});draw();gate();
+}}
+
+document.addEventListener('DOMContentLoaded',()=>{});
+function gaugeB(cx,cy,r,val,label){
+  const a=Math.max(-1,Math.min(1,val))*50*Math.PI/180,x=cx+r*.9*Math.sin(a),y=cy-r*.9*Math.cos(a);let t='';
+  for(let i=-5;i<=5;i++){const b=i*10*Math.PI/180;t+='<line x1="'+(cx+r*.8*Math.sin(b))+'" y1="'+(cy-r*.8*Math.cos(b))+'" x2="'+(cx+r*Math.sin(b))+'" y2="'+(cy-r*Math.cos(b))+'" stroke="var(--mute)" stroke-width="'+(i===0?3:1.5)+'"/>'}
+  return '<g><rect x="'+(cx-r-10)+'" y="'+(cy-r-8)+'" width="'+(2*r+20)+'" height="'+(r+40)+'" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>'+t+
+  '<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="var(--q)" stroke-width="3" stroke-linecap="round"/><circle cx="'+cx+'" cy="'+cy+'" r="5" fill="var(--ink)"/><text x="'+cx+'" y="'+(cy+28)+'" text-anchor="middle" font-size="15" font-weight="600">'+label+'</text></g>'}
+function lamp(x,y,on,l){return '<circle cx="'+x+'" cy="'+y+'" r="20" class="'+(on?'lamp-on':'lamp-off')+'" stroke="var(--ink)" stroke-width="2"/>'+(on?'<g stroke="#ffd23f" stroke-width="3"><path d="M'+(x-30)+' '+y+'h-8M'+(x+30)+' '+y+'h8M'+x+' '+(y-30)+'v-8M'+(x-21)+' '+(y-21)+'l-6-6M'+(x+21)+' '+(y-21)+'l6-6"/></g>':'')+'<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="14" font-weight="600" style="fill:'+(on?'#222':'var(--ink)')+'">'+l+'</text>'}
+/* شحن / تفريغ المتسعة */
+function chargeSim(mode){return (host,api)=>{
+  let K=0,n=0,hold=0,flash=0;const dis=mode==='dis';
+  host.innerHTML='<svg id="ch" viewBox="0 0 600 340" role="img"></svg><div class="ctl" id="cc"></div>';
+  const s=$('#ch'),c=$('#cc');
+  const b1=document.createElement('button'),b2=document.createElement('button');
+  b1.className=b2.className='btn';b1.textContent='ضع المفتاح K في الموضع (1)';b2.textContent='ضع المفتاح K في الموضع (2)';
+  c.append(b1,b2);
+  const go=p=>{K=p;if(p===1&&!dis){n=1;flash=60;api.done(0)}if(p===2&&dis){n=-1;flash=60;api.done(0)}};
+  b1.onclick=()=>go(1);b2.onclick=()=>go(2);
+  function draw(){
+    const sw=K===1?'M440 215L395 262':K===2?'M440 215L420 120':'M440 215L460 150';
+    s.innerHTML='<path class="wire" d="M60 60V120M60 160V190M60 230V300H260M300 300H395M440 215V215M470 120V60H60M440 215H470M395 262V300"/>'+
+     '<path class="wire" d="M300 300H200" />'+'<rect x="125" y="120" width="210" height="1" fill="none"/>'+
+     lamp(60,140,flash>0&&!dis&&n>0.1,'L₂')+lamp(60,210,flash>0&&!dis,'L₁')+
+     '<path class="wire" d="M470 120H345M330 120H300"/>'+
+     '<rect x="245" y="105" width="8" height="40" fill="var(--metal)" stroke="var(--plate-p)" stroke-width="2"/><rect x="262" y="105" width="8" height="40" fill="var(--metal)" stroke="var(--plate-n)" stroke-width="2"/><text x="258" y="165" text-anchor="middle" font-size="14">C</text>'+
+     '<path d="M262 125H300M245 125H200" class="wire"/>'+
+     '<path d="M470 120V215" class="wire"/><circle cx="440" cy="215" r="5" fill="var(--ink)"/><path d="'+sw+'" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><text x="475" y="225" font-size="15" font-weight="600">K</text><text x="385" y="285" font-size="14">1</text><text x="410" y="112" font-size="14">2</text>'+
+     '<text x="150" y="325" font-size="14" class="t-mute">بطارية + مقاومة R</text>'+gaugeB(150,70,50,n,'G')+
+     '<g transform="translate(250,255)"><rect width="30" height="36" fill="none"/><path d="M-10 17h8M2 5v24M10 11v12M12 17h8" stroke="var(--ink)" stroke-width="3"/></g>';
+  }
+  function tick(){if(Math.abs(n)>.02)n*=.985;else n=0;if(flash>0)flash--;draw();requestAnimationFrame(tick)}
+  tick();
+}}
+/* حلقة فراداي */
+function ringSim(host,api){
+  let closed=false,n=0,wait=0,steps=0;
+  host.innerHTML='<svg id="rg" viewBox="0 0 600 300" role="img"></svg><div class="ctl" id="rc"></div>';
+  const s=$('#rg'),c=$('#rc'),bc=document.createElement('button'),bo=document.createElement('button');
+  bc.className=bo.className='btn';bc.textContent='أغلق المفتاح';bo.textContent='افتح المفتاح';c.append(bc,bo);
+  const upd=()=>{bc.disabled=!(api.cur()===1);bo.disabled=!(api.cur()===3)};
+  bc.onclick=()=>{closed=true;n=1;api.done(1);wait=120};
+  bo.onclick=()=>{closed=false;n=-1;api.done(3)};
+  api.onStep(upd);
+  api.done(0);
+  function tick(){if(Math.abs(n)>.02)n*=.985;else n=0;if(wait>0&&--wait===0&&api.cur()===2)api.done(2);upd();
+    s.innerHTML='<ellipse cx="300" cy="180" rx="95" ry="70" fill="none" stroke="var(--metal)" stroke-width="30"/>'+
+     '<path d="M205 180a95 70 0 0 1 60-65" stroke="var(--accent)" stroke-width="6" fill="none" stroke-dasharray="5 4"/>'+
+     '<path class="wire" d="M215 130V60H60V120M60 160V230H140"/><path class="wire" d="M385 130V60H420"/>'+
+     '<rect x="20" y="120" width="40" height="40" fill="none"/><path d="M45 230h10M40 238h20M50 222v16" stroke="var(--ink)" stroke-width="3"/>'+
+     '<path d="M140 230h-40" class="wire"/><path d="M'+(closed?'140 230L180 230':'140 230L175 205')+'" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><text x="150" y="255" font-size="14">مفتاح</text><text x="30" y="215" font-size="13">بطارية</text>'+
+     '<text x="300" y="290" text-anchor="middle" font-size="13" class="t-mute">حلقة مقفلة من الحديد المطاوع</text>'+gaugeB(500,90,50,n,'كلفانوميتر');
+    requestAnimationFrame(tick)}
+  tick();
+}
+const VT='نربط الطرف الموجب للفولطميتر بالصفيحة الموجبة ونربط طرفه السالب بالصفيحة السالبة نلاحظ انحراف مؤشر الفولطميتر عند قراءة معينة ويعني ذلك تولد فرق جهد كهربائي (ΔV) بين صفيحتي المتسعة المشحونة في الحالة التي يكون فيها الهواء هو العازل بينهما.';
+const QV='نربط متسعة مشحونة بشحنة (Q) ذات مقدار معين ومفصولة عن مصدر الفولطية بين طرفي فولطميتر لقياس فرق الجهد الكهربائي بين صفيحتيها.';
+EXPS.push({ch:'الفصل الأول',nav:'تأثير العازل الكهربائي (تجربة فراداي)',
+ q:'س/ اشرح نشاط يبين تأثير إدخال العازل الكهربائي بين صفيحتي متسعة مشحونة ومفصولة عن البطارية في مقدار فرق الجهد الكهربائي بينهما (تجربة فراداي)، وما تأثيره في سعة المتسعة؟',
+ tools:['متسعة ذات الصفيحتين المتوازيتين (العازل بينهما هواء) غير مشحونة','بطارية فولطيتها مناسبة','جهاز فولطميتر','أسلاك توصيل','لوح من مادة عازلة كهربائيا (ثابت عزلها K)'],
+ steps:['نربط احد قطبي البطارية بإحدى الصفيحتين ثم نربط القطب الآخر بالصفيحة الثانية ستنشحن إحدى الصفيحتين بالشحنة الموجبة (Q+) والأخرى بالشحنة السالبة (Q-).','نفصل البطارية عن الصفيحتين.',VT,'ندخل اللوح العازل بين صفيحتي المتسعة المشحونة نلاحظ حصول نقصان في قراءة الفولطميتر (ΔV).'],
+ concl:'نستنتج من النشاط إدخال مادة عازلة كهربائيا ثابت عزلها (k) بين صفيحتي المتسعة المشحونة يتسبب في إنقاص فرق الجهد الكهربائي بينهما بنسبة مقدارها ثابت العزل (k) فتكون (ΔV<sub>k</sub> = ΔV / k) ونتيجة لنقصان فرق الجهد بين الصفيحتين تزداد سعة المتسعة طبقا للمعادلة (C = Q / ΔV) بثبوت مقدار الشحنة Q أي ان سعة المتسعة بوجود العازل الكهربائي تزداد بالعامل (k) فتكون (C<sub>k</sub> = kC).',
+ build:capSim('dielectric')});
+EXPS.push({ch:'الفصل الأول',nav:'تأثير تغير المساحة المتقابلة (A)',
+ q:'س/ وضح بتجربة عملية تأثير تغير المساحة السطحية (A) المتقابلة للصفيحتين على سعة المتسعة؟',
+ tools:['متسعة ذات الصفيحتين المتوازيتين مشحونة بشحنة (Q)','جهاز فولطميتر','أسلاك توصيل'],
+ steps:[QV,'عندما تكون المساحة السطحية المتقابلة لصفيحتي المتسعة تساوي (A) تكون قراءة الفولطميتر عند تدريجة معينة فيكون فرق الجهد بين الصفيحتين (ΔV).','نقلل المساحة السطحية المتقابلة للصفيحتين إلى نصف ما كانت عليه (½A) وذلك بإزاحة إحدى الصفيحتين جانبا (مع المحافظة على بقاء مقدار الشحنة ثابتا) نلاحظ ازدياد قراءة الفولطميتر إلى ضعف ما كانت عليه (2ΔV).','وعلى وفق العلاقة (C = Q / ΔV) تقل سعة المتسعة بازدياد فرق الجهد بين صفيحتيها بثبوت مقدار الشحنة (Q).'],
+ concl:'نستنتج من ذلك ان سعة المتسعة تقل بنقصان المساحة المتقابلة للصفيحتين والعكس صحيح (C ∝ A) أي ان السعة (C) لمتسعة ذات الصفيحتين المتوازيتين تتناسب طرديا مع المساحة (A) المتقابلة للصفيحتين.',
+ note:'ملاحظة: الأدوات في هذا النشاط والنشاط التالي مستنتجة من خطواتهما لأن الكتاب لا يعدّدها.',
+ build:capSim('area')});
+EXPS.push({ch:'الفصل الأول',nav:'تأثير تغير البعد (d) بين الصفيحتين',
+ q:'س/ وضح بتجربة عملية تأثير تغير البعد بين الصفيحتين المتوازيتين على سعة المتسعة؟',
+ tools:['متسعة ذات الصفيحتين المتوازيتين مشحونة بشحنة (Q)','جهاز فولطميتر','أسلاك توصيل'],
+ steps:[QV,'اذا كان البعد الابتدائي بين صفيحتي المتسعة (d) تكون قراءة الفولطميتر تشير إلى مقدار معين لفرق الجهد (ΔV) بين الصفيحتين المشحونتين بشحنة معينة (Q).','عند تقريب الصفيحتين إلى البعد (½d) (مع المحافظة على بقاء مقدار الشحنة ثابتا) نلاحظ ان قراءة الفولطميتر تقل إلى نصف ما كانت عليه (½ΔV).','على وفق العلاقة (C = Q / ΔV) فان نقصان فرق الجهد بين صفيحتي المتسعة يعني ازدياد مقدار سعة المتسعة (بثبوت مقدار الشحنة).'],
+ concl:'نستنتج من ذلك ان سعة المتسعة تزداد بنقصان البعد (d) بين الصفيحتين والعكس صحيح (C ∝ 1/d). اي ان السعة (C) لمتسعة ذات الصفيحتين المتوازيتين تتناسب عكسيا مع البعد بين الصفيحتين (d).',
+ note:'ملاحظة: الأدوات في هذا النشاط مستنتجة من خطواته لأن الكتاب لا يعدّدها.',
+ build:capSim('distance')});
+EXPS.push({ch:'الفصل الأول',nav:'شحن المتسعة',
+ q:'س/ اشرح نشاط يوضح كيفية شحن المتسعة مع رسم الدائرة الكهربائية اللازمة لإجراء هذا النشاط ؟',
+ tools:['بطارية فولطيتها مناسبة','كلفانوميتر (G) صفره في وسط التدريجة','متسعة (C) ذات الصفيحتين المتوازيتين (A&B)','مفتاح مزدوج (K)','مقاومة ثابتة (R)','مصباحين (L₁&L₂)','أسلاك توصيل'],
+ steps:['نربط الدائرة الكهربائية كما في الشكل بحيث يكون المفتاح (K) في الموضع (1) وهذا يعني ان المتسعة مربوطة إلى البطارية لكي تنشحن فنلاحظ انحراف مؤشر الكلفانوميتر لحظيا إلى احد جانبي التدريجة (نحو اليمين مثلا) ويعود بسرعة إلى صفر مع ملاحظة توهج المصباح L₁ بضوء ساطع لبرهة من الزمن ثم ينطفئ وكأن البطارية غير مربوطة بالدائرة .'],
+ concl:'ان تيارا لحظيا قد انساب في الدائرة يسمى تيار الشحن يبدأ بمقدار كبير لحظة اغلاق الدائرة ويتناقص مقداره الى الصفر بسرعة بعد اكتمال شحن المتسعة.',
+ build:chargeSim('chg')});
+EXPS.push({ch:'الفصل الأول',nav:'تفريغ المتسعة',
+ q:'س/ اشرح نشاط يوضح كيفية تفريغ المتسعة مع رسم الدائرة الكهربائية اللازمة لإجراء النشاط ؟',
+ tools:['بطارية فولطيتها مناسبة','كلفانوميتر (G) صفره في وسط التدريجة','متسعة (C) ذات الصفيحتين المتوازيتين (A&B)','مفتاح مزدوج (K)','مقاومة ثابتة (R)','مصباحين (L₁&L₂)','أسلاك توصيل'],
+ steps:['نربط الدائرة الكهربائية كما في الشكل بحيث يكون المفتاح (K) في الموضع (2) وهذا يعني ربط صفيحتي المتسعة مع بعضهما بسلك موصل وبهذا تتم عملية تفريغ شحنة المتسعة من شحنتها أي تعادل شحنة صفيحتيها فنلاحظ انحراف مؤشر الكلفانوميتر لحظيا الى الجانب الآخر من صفر التدريجة (نحو اليسار) ثم يعود الى الصفر بسرعة ونلاحظ توهج المصباح L₂ بضوء ساطع لبرهة من الزمن ثم ينطفئ .'],
+ concl:'ان تيارا لحظيا قد انساب في الدائرة يسمى تيار التفريغ ويتلاشى بسرعة (يساوي صفرا) عندما لا يتوافر فرق جهد بين صفيحتي المتسعة أي عندما (ΔV<sub>AB</sub>=0).',
+ build:chargeSim('dis')});
+EXPS.push({ch:'الفصل الثاني',nav:'تجربة فراداي في الحث الكهرومغناطيسي',
+ q:'س/ اشرح تجربة فراداي في الحث الكهرومغناطيسي؟',
+ tools:['ملفان سلكيان ملفوفين حول حلقة مقفلة من الحديد المطاوع','بطارية','كلفانوميتر','مفتاح'],
+ steps:['نربط احد الملفين على التوالي مع بطارية ومفتاح وتسمى هذه الدائرة بدائرة الملف الابتدائي ونربط الملف الآخر مع جهاز يتحسس بالتيارات صغيرة المقدار (كلفانوميتر) صفره في وسط تدريجه وتسمى هذه الدائرة بدائرة الملف الثانوي.','لاحظ فرداي لحظة إغلاق المفتاح المربوط مع الملف الابتدائي انحراف مؤشر المقياس المربوط مع الملف الثانوي إلى احد جانبي صفر التدريجة ثم رجوعه إلى الصفر مما يدل على انسياب تيار محتث في دائرة الملف الثانوي على الرغم من عدم توافر بطارية او مصدر للفولطية في الدائرة وذلك بسبب نمو تيار دائرة الملف الابتدائي والذي أدى إلى تغير الفيض المغناطيسي الذي يخترق الملف الثانوي لوحدة الزمن.','اما عودة مؤشر المقياس إلى تدريجة الصفر بعد إغلاق المفتاح كان بسبب ثبوت التيار المنساب في دائرة الملف الابتدائي وبالتالي لا يحصل تغير في الفيض المغناطيسي الذي يخترق الملف الثانوي لوحدة الزمن ( ΔΦ<sub>B</sub> / Δt = 0 ).','كما لاحظ فرداي انحراف مؤشر المقياس ثانية لحظة فتح المفتاح ولكن إلى الجانب المعاكس للصفر في هذه المرة ثم عودته إلى تدريجة الصفر.'],
+ concl:'يتولد تيار محتث في دائرة مقفلة (ملف سلكي او حلقة موصلة) فقط عندما يحصل تغير في الفيض المغناطيسي الذي يخترق تلك الدائرة لوحدة الزمن ( ΔΦ<sub>B</sub> / Δt ).',
+ build:ringSim});
+EXPS.push({ch:'الفصل الثاني',nav:'استعمال المجال المغناطيسي لتوليد تيار',
+ q:'س/ اشرح تجربة توضح فيها استعمال المجال المغناطيسي في توليد تيار كهربائي؟',
+ tools:['ملف سلكي مربوط بين طرفي اميتر رقمي','ساق مغناطيسية قطبها الشمالي يواجه احد وجهي الملف'],
+ steps:['عندما تكون الساق ساكنة نسبة إلى الملف فان قراءة الاميتر صفر بسبب عدم وجود تغير بالفيض المغناطيسي (Φ<sub>B</sub>) الذي يخترق الملف مع الزمن أي عدم توفر حركة نسبية بين المغناطيس والملف فلا ينساب تيار في الدائرة.',
+  'نمسك الساق المغناطيسية باليد وندفعها نحو الملف وبموازاة محوره (اقتراب المغناطيس من الملف) نجد ان الاميتر ينحرف مشيرا إلى مرور تيار كهربائي باتجاه معين بسبب حصول تزايد بالفيض المغناطيسي (Φ<sub>B</sub>) الذي يخترق الملف لوحدة الزمن.',
+  'نبعد الساق المغناطيسية والتي قطبها الشمالي مواجها لأحد وجهي الملف وبموازاة محوره سيشير الاميتر إلى انسياب تيار باتجاه معاكس لحالة اقتراب المغناطيس من الملف وذلك بسبب حصول تناقص في الفيض المغناطيسي (Φ<sub>B</sub>) الذي يخترق الملف لوحدة الزمن.'],
+ concl:'نستنتج بأنه ينساب تيار كهربائي في الدائرة يسمى بالتيار المحتث (I<sub>ind</sub>) إذا حصل تغير بالفيض المغناطيسي (ΔΦ<sub>B</sub>) الذي يخترق الملف لوحدة الزمن.',
+ note:'اسحب المغناطيس بإصبعك أو بالفأرة، أو استعمل الأزرار. توقف فيصفّر الأميتر.',
+ build(host,api){
+  const W=600,CX=380;let mx=60,prev=null,I=0,drag=null,anim=null;
+  host.innerHTML='<svg id="ms" viewBox="0 0 600 280" style="touch-action:none" role="img"></svg><div class="ctl" id="mc"></div>';
+  const s=$('#ms'),c=$('#mc');
+  const flux=x=>{const g=(CX-40)-(x+90);return 1/(1+Math.pow(Math.max(g,0)/70,2))};
+  const btn=(t,cb)=>{const b=document.createElement('button');b.className='btn alt';b.textContent=t;b.onclick=cb;c.appendChild(b);return b};
+  const rec=btn('سجّل القراءة والمغناطيس ساكن',()=>{if(Math.abs(I)<.05)api.done(0)});
+  const mv=to=>{cancelAnimationFrame(anim);const from=mx,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900);mx=from+(to-from)*(k*k*(3-2*k));if(k<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)};
+  btn('ادفع المغناطيس نحو الملف',()=>mv(CX-140));btn('أبعد المغناطيس',()=>mv(40));
+  const rd=document.createElement('span');rd.className='read';c.appendChild(rd);
+  const px=e=>{const r=s.getBoundingClientRect();return (e.clientX-r.left)*W/r.width};
+  s.onpointerdown=e=>{cancelAnimationFrame(anim);const p=px(e);if(p>=mx&&p<=mx+90){drag=p-mx;s.setPointerCapture(e.pointerId)}};
+  s.onpointermove=e=>{if(drag!==null)mx=Math.max(20,Math.min(CX-130,px(e)-drag))};
+  s.onpointerup=()=>{drag=null};
+  function draw(){
+    let loops='';for(let i=0;i<7;i++)loops+='<ellipse cx="'+(CX-30+i*14)+'" cy="150" rx="22" ry="62" fill="none" stroke="var(--accent)" stroke-width="4"/>';
+    const lines=[-30,-15,0,15,30].map(d=>'<path d="M'+(mx+90)+' '+(140+d)+'Q'+(mx+150)+' '+(140+d*2.2)+' '+(mx+210)+' '+(140+d)+'" stroke="var(--mute)" stroke-dasharray="3 4" fill="none" opacity="'+(.25+.5*flux(mx))+'"/>').join('');
+    s.innerHTML='<path class="wire" d="M'+(CX-30)+' 88V40H430M'+(CX+68)+' 212V260H520V70"/><rect x="430" y="20" width="160" height="50" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="510" y="52" text-anchor="middle" font-size="20" font-weight="700">'+(I>=0?'+':'−')+Math.abs(I).toFixed(2)+' mA</text><text x="440" y="14" font-size="13" class="t-mute">أميتر رقمي</text>'+loops+lines+
+     '<g transform="translate('+mx+',118)" style="cursor:grab"><rect width="45" height="44" fill="var(--plate-n)"/><rect x="45" width="45" height="44" fill="var(--plate-p)"/><text x="22" y="30" text-anchor="middle" font-size="22" font-weight="700" style="fill:#fff">S</text><text x="67" y="30" text-anchor="middle" font-size="22" font-weight="700" style="fill:#fff">N</text></g>'+
+     '<text x="30" y="40" font-size="14" class="t-mute">Φ_B = '+(flux(mx)*100).toFixed(0)+'%</text><rect x="30" y="50" width="120" height="8" rx="4" fill="var(--line)"/><rect x="30" y="50" width="'+(120*flux(mx))+'" height="8" rx="4" fill="var(--accent)"/>';
+    rd.textContent='I = '+(I>=0?'+':'−')+Math.abs(I).toFixed(2)+' mA';rec.disabled=!(api.cur()===0&&Math.abs(I)<.05);
+  }
+  function loop(){const f=flux(mx);if(prev!==null){const t=(f-prev)*120;I+=(t-I)*.35;if(Math.abs(I)<.03)I=0}prev=f;
+    if(api.cur()===1&&I>1.2)api.done(1);else if(api.cur()===2&&I<-1.2)api.done(2);draw();requestAnimationFrame(loop)}
+  loop();
+ }});
+
+/* ===== مساعدات المحاكاة العامة ===== */
+function lab(o){return (host,api)=>{
+  const S=o.init(),n=o.steps.length;
+  host.innerHTML='<svg viewBox="0 0 '+(o.w||600)+' '+(o.h||320)+'" role="img" style="touch-action:none"></svg><div class="ctl"></div>';
+  const svg=host.firstChild,c=host.lastChild,els=[];
+  const rd=document.createElement('span');rd.className='read';
+  o.steps.forEach((st,i)=>{if(!st||st==='auto')return;
+    (Array.isArray(st)?st:[st]).forEach(ct=>{
+      if(ct.r){const l=document.createElement('label');l.innerHTML=ct.l+' <input type="range" min="'+ct.r[0]+'" max="'+ct.r[1]+'" step="'+ct.r[2]+'" value="'+ct.r[3]+'">';
+        const inp=l.querySelector('input');inp.oninput=()=>{ct.f(S,+inp.value);if(api.cur()===i&&(!ct.ok||ct.ok(S,+inp.value)))api.done(i)};
+        c.appendChild(l);els.push([i,inp,1])}
+      else{const b=document.createElement('button');b.className='btn';b.textContent=ct.l;
+        b.onclick=()=>{if(api.cur()!==i)return;ct.f(S);if(!ct.ok||ct.ok(S))api.done(i)};c.appendChild(b);els.push([i,b,0])}})});
+  c.appendChild(rd);
+  let timer=null;
+  const upd=()=>{els.forEach(([i,el,r])=>{el.disabled=r?!(api.cur()===i||api.cur()>=n):api.cur()!==i});
+    clearTimeout(timer);const cu=api.cur();if(o.steps[cu]==='auto')timer=setTimeout(()=>api.done(cu),o.delay||2500)};
+  api.onStep(upd);upd();let t=0;
+  (function loop(){if(!host.isConnected)return;t++;if(o.tick)o.tick(S,t,api);svg.innerHTML=o.draw(S,t);rd.textContent=o.read?o.read(S):'';requestAnimationFrame(loop)})();
+}}
+const wire=d=>'<path class="wire" d="'+d+'"/>';
+function coil(x,y,w,h,n,col){let s='';for(let i=0;i<n;i++)s+='<ellipse cx="'+(x+i*w/n)+'" cy="'+y+'" rx="'+(w/n*.9)+'" ry="'+h/2+'" fill="none" stroke="'+(col||'var(--accent)')+'" stroke-width="3.5"/>';return s}
+function bulb(x,y,b,l){b=Math.max(0,Math.min(1,b));return '<circle cx="'+x+'" cy="'+y+'" r="24" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="'+(10+16*b)+'" fill="#ffd23f" opacity="'+(b*.95)+'"/>'+(b>.25?'<g stroke="#ffd23f" stroke-width="3" opacity="'+b+'"><path d="M'+(x-36)+' '+y+'h-9M'+(x+36)+' '+y+'h9M'+x+' '+(y-36)+'v-9M'+(x-26)+' '+(y-26)+'l-6-6M'+(x+26)+' '+(y-26)+'l6-6"/></g>':'')+'<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--ink)">'+(l||'')+'</text>'}
+function battery(x,y,l){return '<path d="M'+x+' '+(y-22)+'v44M'+(x+14)+' '+(y-12)+'v24M'+(x+28)+' '+(y-22)+'v44M'+(x+42)+' '+(y-12)+'v24" stroke="var(--ink)" stroke-width="4"/><text x="'+(x+21)+'" y="'+(y+44)+'" text-anchor="middle" font-size="13">'+(l||'بطارية')+'</text>'}
+function sw(x,y,closed,l){return '<circle cx="'+x+'" cy="'+y+'" r="5" fill="var(--ink)"/><circle cx="'+(x+60)+'" cy="'+y+'" r="5" fill="var(--ink)"/><path d="M'+x+' '+y+'L'+(closed?(x+60)+' '+y:(x+52)+' '+(y-30))+'" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><text x="'+(x+30)+'" y="'+(y+24)+'" text-anchor="middle" font-size="13">'+(l||'مفتاح')+'</text>'}
+function ids(k){return k}
+/* ===== التأخير بسبب الحث الذاتي ===== */
+EXPS.push({ch:'الفصل الثاني',nav:'تأثير المحاثة للملف (الحث الذاتي)',
+ q:'س/ اشرح تجربة تاثير المحاثة للملف او الحث الذاتي للملف .',
+ tools:['مصباحان متماثلان','بطارية','مقاومة متغيرة','ملف','مفتاح','اسلاك توصيل'],
+ steps:['نربط المصباحين المتماثلين على التوازي مع بطارية ثم نربط مقاومة متغيرة (R) على التوالي مع احد المصباحين ونربط على التوالي مع المصباح الآخر ملف مقاومته تساوي المقاومة (R) وفي جوفه قلب من الحديد المطاوع لزيادة كثافة الفيض المغناطيسي لكي يكون تأثيرا واضحا .','نغلق مفتاح الدائرة .','نلاحظ ان كلا المصباحين يتوهجان توهج متساوي الشدة بعد وصول التيار مقداره الثابت ولكن لا يصلان ذلك في آن واحد بل هنالك تأخير ملحوظ في الزمن اللازم لتوهج المصباح المربوط مع الملف على التوالي عن الزمن اللازم لتوهج المصباح المربوط على التوالي مع المقاومة المتغيرة توهجا كاملا .'],
+ concl:'ان سبب هذا التأخير في توهج المصباح المربوط على التوالي مع الملف هو خاصية الحث الذاتي التي يمتلكها الملف والتي تسمى تأثير المحاثة للملف .',
+ build:lab({init:()=>({c:0,k:0,b1:0,b2:0}),
+  steps:[{l:'اربط الدائرة',f:S=>S.c=1},{l:'أغلق المفتاح',f:S=>S.k=1},'auto'],
+  tick:S=>{if(S.k){S.b2+=(1-S.b2)*.2;S.b1+=(1-S.b1)*.012}},
+  draw:S=>'<path class="wire" d="M60 60H540V280H60Z" opacity="'+(S.c?1:.15)+'"/><path class="wire" d="M300 60V280" opacity="'+(S.c?1:.15)+'"/>'+
+   '<rect x="30" y="140" width="60" height="50" fill="var(--bg)" stroke="none"/>'+battery(46,165)+sw(180,60,S.k,'مفتاح')+
+   coil(340,120,80,40,6)+'<text x="380" y="85" text-anchor="middle" font-size="13">ملف L</text>'+bulb(380,200,S.b1,'L')+
+   '<path d="M450 130h30l8-12 10 24 10-24 10 24 8-12h25" stroke="var(--ink)" stroke-width="3" fill="none" transform="translate(-10 0)"/><text x="480" y="95" font-size="13" text-anchor="middle">مقاومة متغيرة R</text>'+bulb(480,200,S.b2,'R'),
+  read:S=>S.k?'مصباح الملف: '+Math.round(S.b1*100)+'٪ · مصباح المقاومة: '+Math.round(S.b2*100)+'٪':''})});
+/* ===== ظاهرة الحث الذاتي ===== */
+EXPS.push({ch:'الفصل الثاني',nav:'ظاهرة الحث الذاتي',
+ q:'س/ اشرح تجربة توضح ظاهرة الحث الذاتي .',
+ tools:[],
+ steps:['نربط دائرة كهربائية مؤلفة من ملف وبطارية ومفتاح على التوالي .','لحظة اغلاق المفتاح يتزايد التيار المار في الملف الى مقداره الثابت .','ان التغير في التيار المار في الملف يتسبب في حصول تغير في الفيض المغناطيسي الذي يخترق الملف نفسه.','التغير بالفيض المغناطيسي بدوره يولد قوة دافعة كهربائية محتثة ذاتية ( ε<sub>ind</sub> ) على طرفي الملف تقاوم التغير في التيار المنساب في الملف نفسه المسبب في توليدها على وفق قانون لنز وتسمى هذه الظاهرة بظاهرة الحث الذاتي .'],
+ build:lab({init:()=>({c:0,k:0,I:0,h:[]}),
+  steps:[{l:'اربط الدائرة',f:S=>S.c=1},{l:'أغلق المفتاح',f:S=>S.k=1},'auto','auto'],delay:3000,
+  tick:S=>{if(S.k){S.I+=(1-S.I)*.02;if(S.h.length<170)S.h.push(S.I)}},
+  draw:S=>{const I=S.I,pts=S.h.map((v,i)=>(360+i)+','+(250-80*v)).join(' ');
+   return '<path class="wire" d="M60 60H250M310 60H340V150M340 250V300H60Z" opacity="'+(S.c?1:.15)+'"/>'+battery(46,165)+sw(250,60,S.k,'مفتاح')+
+    coil(100,240,200,50,10)+'<text x="200" y="215" text-anchor="middle" font-size="13">ملف</text>'+
+    (S.k?'<path d="M120 255C160 305 240 305 280 255" stroke="var(--plate-p)" stroke-width="2" fill="none" stroke-dasharray="4 3"/><text x="200" y="322" text-anchor="middle" font-size="13" class="t-mute">الفيض المغناطيسي Φ<tspan font-size="9" dy="3">B</tspan> يتغير</text>':'')+
+    (S.k&&I<.95?'<text x="200" y="190" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--q)">ε ind تقاوم الزيادة في التيار</text>':'')+
+    '<path d="M360 250H540M360 250V150" stroke="var(--mute)" stroke-width="1.5" fill="none"/><text x="350" y="150" font-size="12" class="t-mute">I</text><text x="545" y="254" font-size="12" class="t-mute">t</text>'+
+    '<path d="M360 170H540" stroke="var(--line)" stroke-dasharray="3 3"/><polyline points="'+pts+'" fill="none" stroke="var(--accent)" stroke-width="3"/>'+
+    '<text x="450" y="130" text-anchor="middle" font-size="13">I = '+I.toFixed(2)+' I₀</text>'},
+  read:S=>S.k?'التيار يتزايد تدريجياً إلى مقداره الثابت':''})});
+/* ===== مصباح النيون ===== */
+EXPS.push({ch:'الفصل الثاني',nav:'توليد ق.د.ك المحتثة ذاتياً (مصباح النيون)',
+ q:'س/ اشرح نشاطا يوضح توليد القوة الدافعة الكهربائية المحتثة ذاتيا على طرفي الملف؟',
+ tools:['بطارية ذات فولطية (9V)','مفتاح','ملف سلكي في جوفه قلب من الحديد المطاوع','مصباح نيون يحتاج (80V) ليتوهج'],
+ steps:['نربط الملف والمفتاح والبطارية على التوالي مع بعض .','نربط مصباح النيون على التوازي مع الملف . لاحظ الشكل','نغلق دائرة الملف والبطارية بواسطة المفتاح ، لا نلاحظ توهج المصباح.','نفتح دائرة الملف والبطارية بواسطة المفتاح ، نلاحظ توهج مصباح النيون بضوء ساطع لبرهة قصيرة من الزمن على الرغم من فصل البطارية عن الدائرة.'],
+ concl:'أولا: عدم توهج مصباح النيون لحظة اغلاق المفتاح كان بسبب الفولطية الموضوعة على طرفيه لم تكن كافية لتوهجه ، وذلك لان نمو التيار من الصفر إلى مقداره الثابت يكون بطيئا نتيجة لتولد قوة دافعة كهربائية محتثة في الملف تعرقل المسبب لها وفقا لقانون لنز .<br>ثانيا: توهج مصباح النيون لحظة فتح المفتاح كان بسبب تولد فولطية كبيرة على طرفيه تكفي لتوهجه وذلك بسبب تولد قوة دافعة كهربائية محتثة ذاتية كبيرة المقدار على طرفي الملف نتيجة التلاشي السريع للتيار فيعمل الملف في هذه الحالة كمصدر طاقة يجهز المصباح بفولطية تكفي لتوهجه.',
+ build:lab({init:()=>({a:0,b:0,k:0,fl:0,hist:0}),
+  steps:[{l:'اربط الملف والمفتاح والبطارية',f:S=>S.a=1},{l:'اربط مصباح النيون على التوازي',f:S=>S.b=1},{l:'أغلق المفتاح',f:S=>S.k=1},{l:'افتح المفتاح',f:S=>{S.k=0;S.fl=40}}],
+  tick:S=>{if(S.fl>0)S.fl--},
+  draw:S=>'<path class="wire" d="M60 70H200M260 70H500V270H60Z" opacity="'+(S.a?1:.15)+'"/>'+battery(46,170)+sw(200,70,S.k,'مفتاح')+
+   coil(250,270,150,50,8)+'<text x="325" y="238" text-anchor="middle" font-size="13">ملف + قلب حديد</text>'+
+   '<path class="wire" d="M250 270V200H440V270" opacity="'+(S.b?1:.1)+'"/>'+
+   '<g opacity="'+(S.b?1:.25)+'"><circle cx="440" cy="200" r="24" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>'+(S.fl>0?'<circle cx="440" cy="200" r="30" fill="#ff8a3d" opacity="'+(S.fl/40)+'"/><circle cx="440" cy="200" r="14" fill="#ffd23f"/>':'')+'<text x="440" y="240" text-anchor="middle" font-size="12">نيون</text></g>',
+  read:S=>S.fl>0?'توهج مصباح النيون!':''})});
+/* ===== الحث المتبادل ===== */
+EXPS.push({ch:'الفصل الثاني',nav:'الحث المتبادل بين ملفين متجاورين',
+ q:'س/ اشرح تجربة توضح ظاهرة الحث المتبادل بين ملفين متجاورين.',
+ tools:[],
+ steps:['ناخذ ملفين متجاورين ملفوفين حول قلب من الحديد المطاوع احدهما مربوط الى مصدر للفولطية المستمرة ومفتاح ويسمى بالملف الابتدائي والاخر مربوط الى كلفانوميتر ويسمى بالملف الثانوي .','التيار المنساب في الملف الابتدائي يولد مجالا مغناطيسيا وفيضه المغناطيسي يخترق الملف الثانوي .','اذا تغير التيار المنساب في الملف الابتدائي لوحدة الزمن يتغير تبعا لذلك الفيض المغناطيسي الذي يخترق الملف الثانوي لوحدة الزمن .','على وفق قانون فرداي في الحث الكهرومغناطيسي تتولد قوة دافعة كهربائية محتثة ( ε<sub>ind 2</sub> ) في الملف الثانوي ذو عدد اللفات (N<sub>2</sub>) .'],
+ build:lab({init:()=>({c:0,I:0,tI:0,g:0,p:0,mx:0}),
+  steps:[{l:'اربط الملفين',f:S=>S.c=1},{l:'شغّل مصدر الفولطية',f:S=>S.tI=.4},{r:[0,1,0.01,.4],l:'غيّر التيار في الابتدائي',f:(S,v)=>S.tI=v,ok:S=>false},'auto'],
+  tick:(S,t,api)=>{S.I+=(S.tI-S.I)*.35;const d=S.I-S.p;S.p=S.I;S.g+=(d*40-S.g)*.35;if(!S.c)S.g=0;if(api.cur()===2){S.mx=Math.max(S.mx,Math.abs(S.g));if(S.mx>1.2)api.done(2)}},
+  draw:S=>{const g=Math.max(-1,Math.min(1,S.g/2));
+   return '<rect x="130" y="110" width="340" height="60" rx="8" fill="none" stroke="var(--metal)" stroke-width="22"/>'+coil(150,140,100,90,6)+coil(350,140,100,90,10)+
+   '<text x="205" y="85" text-anchor="middle" font-size="13">ملف ابتدائي</text><text x="400" y="85" text-anchor="middle" font-size="13">ملف ثانوي (N₂)</text>'+
+   '<path class="wire" d="M150 100V50H80V140" opacity="'+(S.c?1:.15)+'"/><path class="wire" d="M350 100V50H440V100" opacity="0"/>'+
+   '<g transform="translate(20 130)">'+battery(0,0,'مصدر فولطية')+'</g>'+
+   '<path class="wire" d="M240 190V270H60V230" opacity="'+(S.c?1:.15)+'"/>'+
+   '<path class="wire" d="M350 190V270H500V240M450 190V250H520" opacity="'+(S.c?1:.15)+'"/>'+gaugeB(520,215,40,g,'G')+
+   '<text x="80" y="300" font-size="13" class="t-mute">I₁ = '+S.I.toFixed(2)+'</text>'},
+  read:S=>S.c?'قراءة الكلفانوميتر: '+(S.g>=0?'+':'−')+Math.abs(S.g).toFixed(1):''})});
+/* ===== ظاهرة الحث الكهرومغناطيسي: ثلاثة أجزاء ===== */
+const EMT=['ملفان سلكيان مجوفان مختلفان في أقطارهما (يمكن ادخال احدهما في الآخر)','كلفانوميتر صفره في وسط التدريجة','ساق مغناطيسية','اسلاك توصيل','بطارية','مفتاح كهربائي'];
+const EMC='1- تُستحث قوة دافعة كهربائية (ε<sub>ind</sub>) وينساب تيار محتث (I<sub>ind</sub>) في دائرة كهربائية مقفلة (حلقة موصلة او ملف سلكي) فقط عند حصول تغير في الفيض المغناطيسي الذي يخترق تلك الدائرة لوحدة الزمن على الرغم من عدم توافر بطارية في تلك الدائرة .<br>2- تكون قطبية القوة الدافعة الكهربائية المحتثة (ε<sub>ind</sub>) واتجاه التيار المحتث (I<sub>ind</sub>) في الدائرة الكهربائية باتجاه معين عند تزايد الفيض الذي يخترقها وبإتجاه معاكس عند تناقص هذا الفيض .';
+EXPS.push({ch:'الفصل الثاني',nav:'ظاهرة الحث الكهرومغناطيسي (أولاً)',
+ q:'س/ اشرح نشاط يوضح ظاهرة الحث الكهرومغناطيسي ؟',tools:EMT,
+ steps:['نربط طرفي احد الملفين بواسطة أسلاك التوصيل مع طرفي الكلفانوميتر .','نجعل الساق المغناطيسية وقطبها الشمالي مواجها للملف وفي حالة سكون نسبة للملف سنجد ان مؤشر الكلفانوميتر يبقى ثابتا عند صفر التدريجة أي لا يشير إلى انسياب تيار كهربائي في دائرة الملف (لاحظ الشكل) .','ندفع الساق المغناطيسية نحو وجه الملف (أي في حالة اقتراب من الملف) نجد ان المؤشر ينحرف باتجاه معين وعند سحب الساق بعيدا عن وجه الملف ينحرف المؤشر باتجاه معاكس وهذا يدل على انسياب تيار محتث في الحالتين (اقتراب او ابتعاد الساق عن وجه الملف) (لاحظ الشكل) .'],
+ concl:EMC,note:'أولاً',
+ build:lab({init:()=>({c:0,mx:60,pv:null,I:0,pu:0,pl:0,d:null,an:null}),
+  steps:[{l:'اربط الملف بالكلفانوميتر',f:S=>S.c=1},{l:'ثبّت المغناطيس وسجّل القراءة',f:S=>{S.mx=60},ok:S=>Math.abs(S.I)<.05},[{l:'ادفع المغناطيس نحو الملف',f:S=>S.go=1,ok:()=>false},{l:'اسحب المغناطيس بعيداً',f:S=>S.go=2,ok:()=>false}]],
+  tick:(S,t,api)=>{const CX=380,fl=x=>{const g=(CX-40)-(x+90);return 1/(1+Math.pow(Math.max(g,0)/70,2))};
+   if(S.go){const to=S.go===1?CX-140:40;S.mx+=(to-S.mx)*.06;if(Math.abs(to-S.mx)<2)S.go=0}
+   const f=fl(S.mx);if(S.pv!==null){S.I+=((f-S.pv)*120-S.I)*.35;if(Math.abs(S.I)<.03)S.I=0}S.pv=f;
+   if(!S.c)S.I=0;if(api.cur()===2){if(S.I>1.2)S.pu=1;if(S.I<-1.2)S.pl=1;if(S.pu&&S.pl)api.done(2)}},
+  draw:S=>{const CX=380;let l='';for(let i=0;i<7;i++)l+='<ellipse cx="'+(CX-30+i*14)+'" cy="150" rx="22" ry="62" fill="none" stroke="var(--accent)" stroke-width="4"/>';
+   return '<path class="wire" d="M'+(CX-30)+' 88V40H430M'+(CX+68)+' 212V260H520V70" opacity="'+(S.c?1:.12)+'"/>'+gaugeB(510,50,40,S.I/3,'G')+l+
+   '<g transform="translate('+S.mx+',128)"><rect width="45" height="44" fill="var(--plate-n)"/><rect x="45" width="45" height="44" fill="var(--plate-p)"/><text x="22" y="30" text-anchor="middle" font-size="22" font-weight="700" style="fill:#fff">S</text><text x="67" y="30" text-anchor="middle" font-size="22" font-weight="700" style="fill:#fff">N</text></g>'},
+  read:S=>S.c?'I = '+(S.I>=0?'+':'−')+Math.abs(S.I).toFixed(2):'',h:300})});
+EXPS.push({ch:'الفصل الثاني',nav:'ظاهرة الحث الكهرومغناطيسي (ثانياً)',
+ q:'س/ اشرح نشاط يوضح ظاهرة الحث الكهرومغناطيسي ؟ (ثانيا)',tools:EMT,
+ steps:['نربط طرفي الملف الآخر (ويسمى بالملف الابتدائي) بين قطبي البطارية بواسطة اسلاك التوصيل للحصول على مغناطيسي كهربائي .','نحرك الملف المتصل بالبطارية (الملف الابتدائي) امام وجه الملف الثانوي المتصل مع الكلفانوميتر بتقريبه مرة من وجه الملف الثانوي وإبعاده مرة اخرى وبموازاة محوره سنجد ان مؤشر الكلفانوميتر سينحرف مرة عن احد جانبي الصفر باتجاه معاكس مرة اخرى وبالتعاقب مشيرا إلى انسياب تيار محتث في دائرة الملف الثانوي ثم عودته إلى الصفر عند عدم توافر الحركة النسبية بين الملفين .'],
+ concl:EMC,build:twoCoil({part:2})});
+EXPS.push({ch:'الفصل الثاني',nav:'ظاهرة الحث الكهرومغناطيسي (ثالثاً)',
+ q:'س/ اشرح نشاط يوضح ظاهرة الحث الكهرومغناطيسي ؟ (ثالثا)',tools:EMT,
+ steps:['نربط مفتاح كهربائي في دائرة الملف الابتدائي ونجعله مفتوحا .','ندخل الملف الابتدائي في جوف الملف الثانوي ونحافظ على ثبوت احد الملفين نسبة إلى الآخر فلا نلاحظ انحراف المؤشر في هذه الحالة وهذا يؤدي إلى عدم انسياب تيار محتث في دائرة الملف الثانوي .','نغلق ونفتح المفتاح في دائرة الملف الابتدائي نجد ان مؤشر الكلفانوميتر يتذبذب على جانبي الصفر بانحرافه باتجاهين متعاكسين فقط في لحظتي إغلاق وفتح المفتاح وعلى التعاقب مشيرا إلى انسياب تيار محتث في دائرة الملف الثانوي خلال تلك اللحظتين (لاحظ الشكل) .'],
+ concl:EMC,build:twoCoil({part:3})});
+function twoCoil(o){return lab({init:()=>({x:1,I1:o.part===2?0:0,tg:0,pp:0,g:0,bat:o.part===3?1:0,sw:o.part===3?0:-1,pos:0,neg:0,cl:0,op:0,pxx:1}),
+  steps:o.part===2?
+   [{l:'اربط الملف الابتدائي بالبطارية',f:S=>{S.bat=1;S.tg=1}},{r:[0,1,0.01,1],l:'قرّب الملف الابتدائي من الثانوي وأبعده',f:(S,v)=>S.x=v,ok:()=>false}]:
+   [{l:'اربط مفتاحاً بدائرة الابتدائي (مفتوح)',f:S=>{S.sw=0}},{l:'أدخل الملف الابتدائي في جوف الثانوي وثبّته',f:S=>{S.x=0;S.go=1},ok:S=>true},[{l:'أغلق المفتاح',f:S=>{S.sw=1;S.tg=1;S.cl=1},ok:()=>false},{l:'افتح المفتاح',f:S=>{S.sw=0;S.tg=0;S.op=1},ok:()=>false}]],
+  tick:(S,t,api)=>{const M=x=>1/(1+Math.pow(x*3,2));if(S.go&&S.go===1){}S.I1+=(S.tg-S.I1)*.25;const ph=M(S.x)*S.I1;S.g+=((ph-S.pp)*40-S.g)*.35;S.pp=ph;if(Math.abs(S.g)<.03)S.g=0;
+   if(o.part===2&&api.cur()===1){if(S.g>1)S.pos=1;if(S.g<-1)S.neg=1;if(S.pos&&S.neg)api.done(1)}
+   if(o.part===3&&api.cur()===2){if(S.cl&&S.g>.8)S.pos=1;if(S.op&&S.g<-.8)S.neg=1;if(S.pos&&S.neg)api.done(2)}},
+  draw:S=>{const px=S.x*210;return coil(150,150,90,100,7)+'<text x="195" y="85" text-anchor="middle" font-size="13">الملف الثانوي</text>'+
+   '<g transform="translate('+(40+px)+' 0)">'+coil(190,150,70,64,6,'var(--plate-p)')+'<text x="225" y="195" text-anchor="middle" font-size="13">الملف الابتدائي</text></g>'+
+   '<path class="wire" d="M150 100V50H60V215H110" /><path class="wire" d="M240 200V270H500V230"/>'+gaugeB(510,200,40,S.g/3,'G')+
+   (S.bat?'<path class="wire" d="M'+(230+px)+' 120V50H420V70M'+(310+px)+' 190V300H400" />'+battery(400,100,'بطارية')+(S.sw>=0?sw(330,300,S.sw,'مفتاح'):''):'')},
+  read:S=>'I₁ = '+S.I1.toFixed(2)+'  ·  G: '+(S.g>=0?'+':'−')+Math.abs(S.g).toFixed(1)})}
+/* ===== القوة الدافعة الحركية ===== */
+EXPS.push({ch:'الفصل الثاني',nav:'القوة الدافعة الكهربائية الحركية',
+ q:'س/ اشرح تجربة عملية توضح كيف تُستحث القوة الدافعة الكهربائية الحركية على طرفي ساق موصلة موضوعة في مجال مغناطيسي منتظم؟',tools:[],
+ steps:['عندما تتحرك الساق داخل المجال المغناطيسي فان الشحنات الموجبة للساق تتأثر بقوة مغناطيسية تؤثر باتجاه موازي لمحور الساق فتعمل هذه القوة على فصل الشحنات الموجبة عن الشحنات السالبة اذ تتجمع الشحنات الموجبة في احد طرفي الساق والشحنات السالبة في الطرف الآخر ويستمر تجمع الشحنات المختلفة في طرفي الساق مع الاستمرار في حركتها داخل المجال المغناطيسي فيتولد فرق جهد كهربائي بين طرفي الساق يسمى القوة الدافعة الكهربائية الحركية ( ε<sub>motional</sub> ) .'],
+ build:lab({init:()=>({v:0,y:0,fr:0}),
+  steps:[{r:[0,1,0.01,0],l:'حرّك الساق داخل المجال (السرعة υ)',f:(S,v)=>S.v=v,ok:(S,v)=>v>.7}],
+  tick:S=>{},
+  draw:S=>{let x='';for(let i=0;i<5;i++)for(let j=0;j<4;j++)x+='<text x="'+(70+i*110)+'" y="'+(70+j*70)+'" font-size="22" class="t-mute">×</text>';
+   const sep=S.v;return x+'<g transform="translate(0 0)"><rect x="285" y="30" width="30" height="260" rx="4" fill="var(--metal)" stroke="var(--ink)" stroke-width="2"/>'+
+   '<circle cx="300" cy="'+(160-sep*110)+'" r="'+(5+sep*6)+'" fill="var(--plate-p)"/><text x="300" y="'+(165-sep*110)+'" text-anchor="middle" font-size="14" style="fill:#fff" font-weight="700">+</text>'+
+   '<circle cx="300" cy="'+(160+sep*110)+'" r="'+(5+sep*6)+'" fill="var(--plate-n)"/><text x="300" y="'+(165+sep*110)+'" text-anchor="middle" font-size="14" style="fill:#fff" font-weight="700">−</text></g>'+
+   '<path d="M345 160H'+(345+sep*150)+'" stroke="var(--ink)" stroke-width="4" marker-end="url(#ar)"/><text x="350" y="148" font-size="14">υ</text>'+
+   (sep>.1?'<path d="M300 '+(160)+'V'+(160-sep*60)+'" stroke="var(--q)" stroke-width="3"/><text x="318" y="'+(150-sep*50)+'" font-size="14" style="fill:var(--q)">F<tspan font-size="10" dy="3">B</tspan></text>':'')+
+   '<text x="80" y="305" font-size="13" class="t-mute">مجال مغناطيسي منتظم B (داخل الورقة)</text><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--ink)"/></marker></defs>'},
+  read:S=>'ε = B·L·υ  ≈ '+(S.v*6).toFixed(1)+' V'})});
+EXPS.push({ch:'الفصل الثاني',nav:'التيار المحتث في ساق متحركة',
+ q:'س/ اشرح تجربة توضح فيها كيف يمكن ان ينساب تيار محتث في ساق متحركة داخل مجال مغناطيسي منتظم ؟',tools:[],
+ steps:['نضع ساقا في دائرة كهربائية مقفلة وتتم هذه العملية بجعل الساق تنزلق بسرعة (υ) نحو اليمين مثلا على طول سكة موصلة بشكل حرف U مربوط معها مصباح كهربائي ومثبتة على منضدة أفقية (لاحظ الشكل) وبهذا الترتيب نجد ان الساق والسكة والمصباح يشكلان دائرة كهربائية مقفلة .','فاذا سلطنا مجالا مغناطيسيا منتظما (B) بشدة كثافة فيضه عموديا على مستوي تلك الدائرة (اتجاهه داخل الورقة مثلا) ستتأثر الشحنات الموجبة في الساق بقوة مغناطيسية تدفعها نحو احد طرفي الساق وتدفع الشحنات السالبة نحو الطرف الآخر وبما ان الدائرة مقفلة فان الشحنات تستمر في الحركة ولا تتجمع عند طرفي الساق ونتيجة لذلك ينساب تيار في الدائرة يسمى بالتيار المحتث ويدل على انسياب التيار في الدائرة توهج المصباح المربوط على التوالي مع السكة ولو طبقنا قاعدة الكف اليمنى على الشحنة الموجبة في الساق فان اتجاه التيار المحتث في الدائرة معاكسا لاتجاه دوران عقارب الساعة .'],
+ build:lab({init:()=>({v:0,x:0,field:0,b:0}),
+  steps:[{l:'ضع الساق على السكة',f:S=>S.rail=1},{r:[0,1,0.01,0],l:'اسحب الساق نحو اليمين',f:(S,v)=>S.v=v,ok:(S,v)=>false}],
+  tick:(S,t,api)=>{const t0=S.v;S.b+=((api.cur()>=1&&S.v>.15?Math.min(1,S.v*1.3):0)-S.b)*.3;if(api.cur()===1&&S.v>.6)api.done(1)},
+  draw:S=>{let x='';for(let i=0;i<5;i++)for(let j=0;j<3;j++)x+='<text x="'+(150+i*80)+'" y="'+(90+j*70)+'" font-size="20" class="t-mute">×</text>';
+   const rx=200+S.v*260;return x+'<path class="wire" d="M60 80H500M60 260H500M60 80V260"/>'+bulb(60,170,S.b,'')+
+   (S.rail?'<rect x="'+(rx-6)+'" y="72" width="12" height="196" rx="3" fill="var(--metal)" stroke="var(--ink)" stroke-width="2"/>'+(S.b>.2?'<path d="M'+(rx-40)+' 120V220" stroke="var(--ok)" stroke-width="3" marker-end="url(#a2)" /><text x="'+(rx-80)+'" y="175" font-size="13" style="fill:var(--ok)">I محتث</text>':''):'<text x="300" y="175" text-anchor="middle" font-size="14" class="t-mute">اضغط «ضع الساق على السكة»</text>')+
+   '<defs><marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--ok)"/></marker></defs>'},
+  read:S=>S.rail?'سرعة الساق: '+(S.v*100|0)+'٪':''})});
+/* ===== التيارات الدوامة ===== */
+EXPS.push({ch:'الفصل الثاني',nav:'تقليل تأثير التيارات الدوامة',
+ q:'س/ اشرح نشاط يوضح كيفية تقليل تأثير التيارات الدوامة المتولدة في الموصلات ، وماذا نستنتج من هذا النشاط ؟',
+ tools:['بندولان متماثلان كل منهما صفيحة مصنوعة بشكل صفيحة من مادة موصلة ضعيفة التمغنط (ليست فيرومغناطيسية مثل الألمنيوم مثلا) مثبتة بطرف ساق خفيفة من المادة نفسها إحدى الصفيحتين مقطعة بشكل شرائح معزولة عن بعضها مثل أسنان المشط والأخرى كاملة (غير مقطعة)','مغناطيس دائم قوي (كثافة فيضه عالية)','حامل'],
+ steps:['نزيح الصفيحتين بإزاحة متساوية إلى احد جانبي موقع استقرارهما .','نترك الصفيحتين تهتزان في ان واحد بحرية بين قطبي المغناطيس .','نجد ان البندول الذي يتألف من الصفيحة الكاملة يتوقف عن الحركة في أثناء مروره خلال الفجوة بين القطبين المغناطيسيين في حين الصفيحة المقطعة بشكل أسنان المشط تمر بين القطبين المغناطيسيين وتعبر إلى الجانب الآخر وتستمر بالاهتزاز على جانبي منطقة المجال المغناطيسي ذهابا وإيابا ولكن بتباطؤ قليل.'],
+ concl:'تتولد تيارات دوامة كبيرة المقدار في الصفيحة غير المقطعة في أثناء دخولها المجال المغناطيسي بين القطبين فتكون باتجاه معين نتيجة حصول تزايد في الفيض المغناطيسي الذي يخترقها لوحدة الزمن ( ΔΦ<sub>B</sub> / Δt ) (على وفق قانون فرداي) وتكون باتجاه معاكس في أثناء خروجها من المجال نتيجة حصول تناقص في الفيض المغناطيسي ( ΔΦ<sub>B</sub> / Δt ) فتتولد في الحالتين قوة مغناطيسية F<sub>B</sub> تعرقل حركة الصفيحة (على وفق قانون لنز) وبالنتيجة تتلاشى سعة الاهتزاز وتتوقف الصفيحة عن الاهتزاز لاحظ الشكل في حين ان التيارات الدوامة المتولدة في الصفيحة المقطعة بشكل شرائح تكون صغيرة المقدار جدا فيكون تأثيرها في اهتزاز الصفيحة ضعيفا جدا.',
+ build:lab({init:()=>({a:0,run:0,t:0,th1:0,th2:0}),
+  steps:[{l:'أزح الصفيحتين بإزاحة متساوية',f:S=>{S.a=1;S.t=0}},{l:'اترك الصفيحتين تهتزان',f:S=>{S.run=1;S.t=0}},'auto'],delay:6000,
+  tick:S=>{if(S.run){S.t++;const A=.6;S.th1=S.t<40?A*Math.cos(S.t*.03):A*Math.cos(40*.03)*Math.exp(-(S.t-40)*.12);S.th2=A*Math.exp(-S.t*.004)*Math.cos(S.t*.05)}else if(S.a){S.th1=S.th2=.6}},
+  draw:S=>{const pend=(cx,th,sl,l)=>'<g transform="translate('+cx+' 40) rotate('+(th*57)+')"><rect x="-3" y="0" width="6" height="150" fill="var(--metal)"/>'+
+   '<rect x="-40" y="150" width="80" height="70" fill="var(--glass)" stroke="var(--ink)" stroke-width="2"/>'+(sl?[...Array(7)].map((_,i)=>'<rect x="'+(-34+i*11)+'" y="170" width="5" height="50" fill="var(--bg)"/>').join(''):'')+'</g><text x="'+cx+'" y="300" text-anchor="middle" font-size="13">'+l+'</text>';
+   return '<rect x="'+(130-60)+'" y="210" width="40" height="60" fill="var(--plate-n)"/><rect x="'+(130+20)+'" y="210" width="40" height="60" fill="var(--plate-p)"/>'+
+   '<rect x="'+(430-60)+'" y="210" width="40" height="60" fill="var(--plate-n)"/><rect x="'+(430+20)+'" y="210" width="40" height="60" fill="var(--plate-p)"/>'+pend(150,S.th1,0,'صفيحة كاملة')+pend(450,S.th2,1,'صفيحة مقطعة (أسنان المشط)')},
+  read:S=>S.run?'':''})});
+/* ===== دوائر التيار المتناوب: رادة الحث والسعة ===== */
+function acSim(kind){const ind=kind[1]==='L',byF=kind.slice(2)==='f';
+ return lab({init:()=>({c:0,k:0,f:50,s:0}),
+  steps:ind&&byF?[{l:'اربط الدائرة العملية',f:S=>S.c=1},[{l:'أغلق الدائرة',f:S=>S.k=1,ok:()=>false},{r:[50,500,10,50],l:'زد تردد المذبذب',f:(S,v)=>{if(S.k)S.f=v},ok:(S,v)=>S.k&&v>=450}]]:
+   !ind&&byF?[{l:'اربط الدائرة العملية',f:S=>S.c=1},[{l:'أغلق الدائرة',f:S=>S.k=1,ok:()=>false},{r:[50,500,10,50],l:'زد تردد المذبذب',f:(S,v)=>{if(S.k)S.f=v},ok:(S,v)=>S.k&&v>=450}]]:
+   [{l:'اربط الدائرة العملية',f:S=>S.c=1},{l:'أغلق الدائرة',f:S=>S.k=1},{r:[0,1,0.02,0],l:ind?'أدخل قلب الحديد تدريجياً':'أدخل لوحاً عازلاً بين الصفيحتين',f:(S,v)=>S.s=v,ok:(S,v)=>v>=.95}],
+  tick:S=>{},
+  draw:S=>{const L=1+3*S.s,f=byF?S.f:100,I=!S.k?0:ind?(byF?50/f:1/L):(byF?f/500:(1+3*S.s)/4);S.I=I;
+   const comp=ind?coil(255,60,100,34,7)+(S.s>0?'<rect x="'+(255-14+ (1-S.s)*130)+'" y="46" width="130" height="28" fill="var(--metal)" opacity=".75"/>':'')+'<text x="300" y="30" text-anchor="middle" font-size="14">ملف (محث) L</text>':
+    '<path d="M300 40v40M316 40v40" stroke="var(--ink)" stroke-width="4"/>'+(S.s>0?'<rect x="303" y="'+(80-40*S.s)+'" width="10" height="'+(40*S.s)+'" fill="var(--glass)"/>':'')+'<text x="308" y="30" text-anchor="middle" font-size="14">متسعة C</text>';
+   return '<path class="wire" d="M120 60H250M360 60H480V230H340M260 230H120V60" opacity="'+(S.c?1:.15)+'"/>'+comp+
+    '<g opacity="'+(S.c?1:.25)+'"><circle cx="150" cy="150" r="26" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><path d="M137 150q6.5-14 13 0t13 0" stroke="var(--accent)" stroke-width="3" fill="none"/><text x="150" y="196" text-anchor="middle" font-size="13">مذبذب</text>'+
+    '<circle cx="430" cy="150" r="26" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="430" y="156" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--ink)">V</text><text x="430" y="196" text-anchor="middle" font-size="13">فولطميتر</text></g>'+
+    sw(260,230,S.k,'مفتاح')+gauge(300,150,56,I,1,'A')+'<text x="300" y="110" text-anchor="middle" font-size="12" class="t-mute">أميتر</text>'},
+  read:S=>S.c?(byF?'التردد f = '+S.f+' Hz':ind?'قلب الحديد: '+Math.round(S.s*100)+'٪':'العازل: '+Math.round(S.s*100)+'٪')+(S.k?' · قراءة الأميتر '+(S.I||0).toFixed(2):''):'',h:280})}
+const ACQ=' ارسم الدائرة الكهربائية العملية اللازمة لإجراء هذا النشاط ؟';
+EXPS.push({ch:'الفصل الثالث',nav:'رادة الحث وتردد الدائرة',q:'س/ اشرح نشاطا توضح فيه تأثير تغير تردد الدائرة في مقدار رادة الحث؟'+ACQ,
+ tools:['مذبذب كهربائي (مصدر فولطية متناوبة يمكن تغيير تردده)','اميتر','فولطميتر','ملف مهمل المقاومة (محث)','مفتاح كهربائي'],
+ steps:['نربط دائرة كهربائية عملية (تتألف من الملف والاميتر والمذبذب الكهربائي على التوالي ، ونربط الفولطميتر على التوازي بين طرفي الملف .','نغلق الدائرة ونبدأ بزيادة تردد المذبذب الكهربائي تدريجيا مع المحافظة على بقاء مقدار الفولطية ثابتا (بمراقبة قراءة الفولطميتر) سنلاحظ نقصان قراءة الاميتر في الدائرة وذلك بسبب ازدياد مقدار رادة الحث .'],
+ concl:'نستنتج من النشاط ان رادة الحث (X<sub>L</sub>) تتناسب طرديا مع تردد تيار الدائرة (f) .بثبوت معامل الحث الذاتي للمحث (L).',build:acSim('XLf')});
+EXPS.push({ch:'الفصل الثالث',nav:'رادة الحث ومعامل الحث الذاتي',q:'س/ اشرح نشاطا توضح فيه تأثير تغير معامل الحث الذاتي في مقدار رادة الحث؟'+ACQ,
+ tools:['مصدر للفولطية المتناوبة تردده ثابت','قلب من الحديد المطاوع','اميتر','فولطميتر','ملف مجوف مهمل المقاومة (محث)','مفتاح كهربائي'],
+ steps:['نربط دائرة كهربائية عملية (تتألف من الملف والاميتر ومصدر الفولطية على التوالي ، ونربط الفولطميتر على التوازي بين طرفي الملف .','نغلق الدائرة ونلاحظ قراءة الاميتر .','ندخل قلب الحديد تدريجيا في جوف الملف مع المحافظة على بقاء مقدار الفولطية بين طرفي الملف ثابتا (بمراقبة قراءة الفولطميتر) . سنلاحظ نقصان قراءة الاميتر في الدائرة وذلك بسبب ازدياد مقدار رادة الحث لان إدخال قلب الحديد في جوف الملف يزيد من معامل الحث الذاتي للملف .'],
+ concl:'نستنتج من النشاط ان رادة الحث تتناسب طرديا مع معامل الحث الذاتي للملف (X<sub>L</sub> α L) بثبوت تردد التيار.',build:acSim('XLL')});
+EXPS.push({ch:'الفصل الثالث',nav:'رادة السعة وتردد المصدر',q:'س/ اشرح نشاطا يوضح تأثير تغير مقدار تردد فولطية المصدر في مقدار رادة السعة لمتسعة؟'+ACQ,
+ tools:['اميتر','فولطميتر','متسعة ذات الصفيحتين المتوازيتين','مذبذب كهربائي','اسلاك توصيل','مفتاح كهربائي'],
+ steps:['نربط دائرة كهربائية عملية (تتألف من المتسعة والاميتر والمذبذب الكهربائي على التوالي ، ونربط الفولطميتر على التوازي بين صفيحتي المتسعة) .','نغلق الدائرة ونبدأ بزيادة تردد المذبذب الكهربائي مع المحافظة على بقاء مقدار فرق الجهد بين صفيحتي المتسعة ثابتا (بمراقبة قراءة الفولطميتر) سنلاحظ ازدياد قراءة الاميتر (ازدياد التيار المنساب في الدائرة مع ازدياد تردد فولطية المصدر) .'],
+ concl:'نستنتج من النشاط ان رادة السعة تتناسب عكسيا مع تردد فولطية المصدر ( X<sub>C</sub> α 1/f ) بثبوت سعة المتسعة .',build:acSim('XCf')});
+EXPS.push({ch:'الفصل الثالث',nav:'رادة السعة وسعة المتسعة',q:'س/ اشرح نشاطا يوضح تأثير تغير سعة المتسعة في مقدار رادة السعة لمتسعة؟'+ACQ,
+ tools:['مصدر للفولطية المتناوبة تردده ثابت (ولكن يمكن تغيير مقدار فرق الجهد بين طرفيه)','اميتر','فولطميتر','متسعة ذات الصفيحتين المتوازيتين متغيرة السعة','مفتاح كهربائي'],
+ steps:['نربط دائرة كهربائية عملية (تتألف من المتسعة والاميتر ومصدر الفولطية على التوالي ونربط الفولطميتر على التوازي بين صفيحتي المتسعة) .','نغلق الدائرة ونلاحظ قراءة الاميتر .','نزيد مقدار سعة المتسعة تدريجيا (وذلك بإدخال لوح من مادة عازلة كهربائية بين صفيحتي المتسعة) . نلاحظ ازدياد قراءة الاميتر (ازدياد التيار المنساب في الدائرة زيادة طردية مع ازدياد سعة المتسعة) .'],
+ concl:'نستنتج من النشاط ان رادة السعة تتناسب عكسيا مع مقدار سعة المتسعة ( X<sub>C</sub> α 1/C ) بثبوت تردد فولطية المصدر.',build:acSim('XCC')});
+/* ===== الضوء والموجات ===== */
+EXPS.push({ch:'الفصل الخامس',nav:'تداخل الموجات (حوض الموجات)',q:'س/ اشرح نشاط يوضح مفهوم تداخل الموجات؟',
+ tools:['جهاز حوض الموجات','مجهز قدرة','هزاز','نقار ذو رأسين مدببين يعملان بمثابة مصدرين نقطيين (s<sub>2</sub>,s<sub>1</sub>) يبعثان موجات كروية تنتشر على سطح الماء بالطول الموجي نفسه'],
+ steps:['نعد حوض الموجات للعمل اذ يمس طرفا النقار سطح الماء في الحوض.','عند اشتغال الهزاز نشاهد طراز التداخل عند سطح الماء نتيجة تراكب الموجات الناتجة عن اهتزاز المصدرين النقطيين المتماثلين (s<sub>2</sub>,s<sub>1</sub>) (لاحظ الشكل).'],
+ build:lab({init:()=>({r:0,on:0,d:60}),steps:[{l:'أعدّ حوض الموجات',f:S=>S.r=1},{l:'شغّل الهزاز',f:S=>S.on=1}],
+  draw:(S,t)=>{let o='<rect x="20" y="20" width="560" height="270" rx="10" fill="var(--glass)" opacity=".35" stroke="var(--ink)"/>';
+   const a={x:80,y:155-S.d/2},b={x:80,y:155+S.d/2};
+   if(S.on){for(let x=110;x<580;x+=11)for(let y=30;y<290;y+=11){const r1=Math.hypot(x-a.x,y-a.y),r2=Math.hypot(x-b.x,y-b.y);const v=(Math.cos(r1*.35-t*.15)+Math.cos(r2*.35-t*.15))/2;o+='<rect x="'+x+'" y="'+y+'" width="9" height="9" fill="var(--ink)" opacity="'+(.5+.5*v)*1+'" style="opacity:'+(.12+.55*Math.abs(v))+'"/>'}}
+   if(S.r)o+='<circle cx="'+a.x+'" cy="'+a.y+'" r="7" fill="var(--q)"/><circle cx="'+b.x+'" cy="'+b.y+'" r="7" fill="var(--q)"/><text x="'+(a.x-26)+'" y="'+(a.y+5)+'" font-size="14">s₁</text><text x="'+(b.x-26)+'" y="'+(b.y+5)+'" font-size="14">s₂</text>';
+   return o},read:S=>S.on?'تتبادل مناطق التقوية (داكنة) والإضعاف (فاتحة)':''})});
+function yfringe(S,y0,x0,sep,w){let o='';for(let y=-120;y<=120;y+=3){const I=Math.pow(Math.cos(y*Math.PI/(sep)),2);o+='<rect x="'+x0+'" y="'+(y0+y)+'" width="'+w+'" height="3" fill="#ffd23f" opacity="'+I+'"/>'}return o}
+EXPS.push({ch:'الفصل الخامس',nav:'تجربة شقي يونك',q:'س/ اشرح تجربة يونك للحصول على تداخل الضوء؟',
+ tools:['حاجز ذو شق ضيق','حاجز ذو شقين ضيقين متماثلين (الشق المزدوج)','شاشة','مصدر ضوئي احادي اللون'],note:'الكتاب لا يعدّد أدوات هذه التجربة، فاستنتجتها من نصها.',
+ steps:['استعمل يونك في تجربته حاجزا ذا شق ضيق ووضع امامه حاجزا يحتوي على شقين متماثلين ضيقين يسميان بالشق المزدوج يقعان على بعدين متساويين عن شق الحاجز الأول','ثم وضع على بعد بضعة أمتار منهما شاشة وعندما اضاء شق الحاجز الأول بضوء احادي اللون ظهرت على الشاشة مناطق مضيئة واخرى معتمة (مظلمة) على التعاقب سميت بهُدب التداخل.'],
+ build:lab({init:()=>({a:0,b:0,s:0,l:0,sep:40}),
+  steps:[[{l:'ضع الحاجز ذا الشق الضيق',f:S=>S.a=1,ok:S=>S.a&&S.b},{l:'ضع أمامه الشق المزدوج',f:S=>S.b=1,ok:S=>S.a&&S.b}],[{l:'ضع الشاشة',f:S=>S.s=1,ok:S=>S.s&&S.l},{l:'أضئ الشق بضوء أحادي اللون',f:S=>S.l=1,ok:S=>S.s&&S.l}]],
+  draw:S=>{let o='<rect x="30" y="140" width="30" height="40" fill="#ffd23f" opacity="'+(S.l?1:.2)+'"/><text x="45" y="200" text-anchor="middle" font-size="12">مصدر</text>';
+   if(S.a)o+='<rect x="150" y="40" width="8" height="105" fill="var(--ink)"/><rect x="150" y="155" width="8" height="125" fill="var(--ink)"/><text x="154" y="300" text-anchor="middle" font-size="12">شق</text>';
+   if(S.b)o+='<rect x="300" y="40" width="8" height="'+(160-S.sep/2-40)+'" fill="var(--ink)"/><rect x="300" y="'+(160-S.sep/2+6)+'" width="8" height="'+(S.sep-12)+'" fill="var(--ink)"/><rect x="300" y="'+(160+S.sep/2)+'" width="8" height="'+(280-160-S.sep/2)+'" fill="var(--ink)"/><text x="304" y="300" text-anchor="middle" font-size="12">الشق المزدوج</text>';
+   if(S.l&&S.a)o+='<path d="M60 160L154 150M154 150L304 '+(160-S.sep/2+3)+'M154 150L304 '+(160+S.sep/2-3)+'" stroke="#ffd23f" stroke-width="2" opacity=".7"/>';
+   if(S.s){o+='<rect x="520" y="30" width="14" height="260" fill="var(--panel)" stroke="var(--ink)"/>'+(S.l&&S.a&&S.b?yfringe(S,160,520,28,14)+'<path d="M308 '+(160-S.sep/2+3)+'L520 160M308 '+(160+S.sep/2-3)+'L520 160" stroke="#ffd23f" opacity=".35"/>':'')+'<text x="527" y="310" text-anchor="middle" font-size="12">شاشة</text>'}
+   return o},read:S=>S.l&&S.s&&S.a&&S.b?'ظهرت هُدب مضيئة ومعتمة متعاقبة':''})});
+EXPS.push({ch:'الفصل الخامس',nav:'حيود الضوء',q:'س/ اشرح نشاطا توضح فيه ظاهرة حيود الضوء؟',
+ tools:['لوح زجاج','دبوس','دهان اسود','مصدر ضوئي احادي اللون'],
+ steps:['ادهن لوح الزجاج بالدهان الأسود.','اعمل شقا رفيعا في لوح الزجاج باستعمال رأس الدبوس.','انظر من خلال الشق إلى المصدر الضوئي ستلاحظ مناطق مضيئة تتخللها مناطق معتمة وان المنطقة الوسطى عريضة وشديدة الإضاءة وان الهدب المضيئة تقل شدتها ويتناقص عرضها بالتدريج عند الابتعاد عن الهداب المركزي المضيء .','ان ظهور مناطق مضيئة واخرى مظلمة على جانبي الفتحة تدل على ان الضوء يحيد عن مساره انظر الشكل.'],
+ build:lab({init:()=>({p:0,sl:0,w:1}),steps:[{l:'ادهن الزجاج بالدهان الأسود',f:S=>S.p=1},{l:'اعمل شقاً رفيعاً بالدبوس',f:S=>S.sl=1},[{r:[.4,2,.05,1],l:'غيّر عرض الشق',f:(S,v)=>S.w=v,ok:()=>true},{l:'انظر إلى المصدر من خلال الشق',f:S=>S.look=1,ok:S=>S.look}],'auto'],delay:2500,
+  draw:S=>{let o='<rect x="60" y="30" width="170" height="250" rx="6" fill="var(--glass)" opacity=".5" stroke="var(--ink)"/>';
+   if(S.p)o+='<rect x="60" y="30" width="170" height="250" rx="6" fill="#111"/>';
+   if(S.sl)o+='<rect x="140" y="'+(155-3*S.w)+'" width="10" height="'+(6*S.w)+'" fill="#fff"/>';
+   o+='<text x="145" y="300" text-anchor="middle" font-size="12">لوح زجاج</text><rect x="500" y="160" width="40" height="30" fill="#ffd23f"/><text x="520" y="210" text-anchor="middle" font-size="12">مصدر</text>';
+   if(S.look&&S.sl&&S.p){o+='<rect x="300" y="30" width="170" height="250" fill="#0b0b0b" stroke="var(--ink)"/>';for(let y=-110;y<=110;y+=2){const u=y*S.w*.09,I=u===0?1:Math.pow(Math.sin(u)/u,2);o+='<rect x="300" y="'+(155+y)+'" width="170" height="2" fill="#ff5a3c" opacity="'+Math.min(1,I*1.1)+'"/>'}o+='<text x="385" y="300" text-anchor="middle" font-size="12">ما يراه الناظر</text>'}
+   return o},read:S=>S.look?'عرض الشق ×'+S.w.toFixed(2)+' (كلما ضاق الشق اتسعت الهدب)':''})});
+/* ===== الاستقطاب ===== */
+EXPS.push({ch:'الفصل الخامس',nav:'استقطاب الموجات (الحبل)',q:'س/ اذكر نشاط يوضح استقطاب الموجات؟',
+ tools:['حبل مثبت من احد طرفيه بجدار','حاجز ذو شق'],
+ steps:['نمرر الطرف السائب للحبل عبر شق الحاجز ، بحيث نجعل الشق طوليا وعموديا مع الحبل.','نشد الحبل ثم ننتره لتوليد موجة مستعرضة منتقلة فيه . نشاهد ان الموجة المستعرضة قد مرت من خلال الشق.','نجعل الشق بوضع افقي ثم نشد الحبل وننتره ، نشاهد ان الموجة المستعرضة المتولدة في الحبل لا يمكنها المرور من خلال الشق.'],
+ concl:'يمكن التوصل إلى النتيجة نفسها مع موجات الضوء ، اذ استعملنا شريحة من التورمالين وهي مادة شفافة تسمح بمرور موجات الضوء الذي يكون تذبذب مجاله الكهربائي بالاتجاه العمودي وتحجب موجات الضوء الذي يكون تذبذب مجاله الكهربائي بالاتجاه الأفقي وذلك بامتصاصها داخليا.',
+ build:lab({init:()=>({slit:'v',on:0,t0:0,thr:0}),
+  steps:[{l:'مرّر الحبل عبر شق عمودي',f:S=>S.slit='v'},{l:'انتر الحبل (شق عمودي)',f:S=>{S.thr=1;S.t0=1}},{l:'اجعل الشق أفقياً ثم انتر الحبل',f:S=>{S.slit='h';S.thr=1;S.t0=2}}],
+  tick:(S,t)=>{S.t=(S.t||0)+1},
+  draw:(S,t)=>{const x0=80,xs=330,x1=540;let up='',dn='';const amp=S.thr?28:0,ph=t*.12;
+   const pt=(x,a)=>x+','+(160+a*Math.sin((x-x0)*.05-ph));let p1=[],p2=[];for(let x=x0;x<=xs;x+=4)p1.push(pt(x,amp));
+   const pass=S.slit==='v';for(let x=xs;x<=x1;x+=4)p2.push(pt(x,pass?amp:0));
+   return '<rect x="40" y="90" width="22" height="140" fill="var(--metal)" stroke="var(--ink)"/><text x="51" y="250" text-anchor="middle" font-size="12">جدار</text>'+
+   '<polyline points="'+p1.join(' ')+'" fill="none" stroke="var(--accent)" stroke-width="4"/><polyline points="'+p2.join(' ')+'" fill="none" stroke="var(--accent)" stroke-width="4"/>'+
+   '<rect x="'+(xs-6)+'" y="60" width="12" height="200" fill="var(--ink)"/>'+(S.slit==='v'?'<rect x="'+(xs-6)+'" y="110" width="12" height="100" fill="var(--bg)"/><rect x="'+(xs-2)+'" y="110" width="4" height="100" fill="var(--panel)"/>':'<rect x="'+(xs-6)+'" y="155" width="12" height="10" fill="var(--bg)"/>')+
+   '<text x="'+xs+'" y="285" text-anchor="middle" font-size="12">حاجز ذو شق '+(S.slit==='v'?'عمودي':'أفقي')+'</text>'+(S.thr&&!pass?'<text x="450" y="150" text-anchor="middle" font-size="14" style="fill:var(--q)" font-weight="700">الموجة محجوبة</text>':'')},
+  read:S=>S.thr?(S.slit==='v'?'الموجة نفذت من الشق':'الموجة لم تنفذ'):''})});
+function polSim(mode){return lab({init:()=>({n:0,th:0,seen:0,a2:0}),
+ steps:mode==='sheets'?[{l:'ضع شريحة تورمالين أمام المصدر',f:S=>S.n=1},{r:[0,180,5,0],l:'دوّر الشريحة حول محورها',f:(S,v)=>S.th=v,ok:(S,v)=>v>=90},{l:'ضع الشريحة الثانية',f:S=>{S.n=2;S.th=0}},{r:[0,180,5,0],l:'دوّر الشريحة الثانية ببطء',f:(S,v)=>S.th=v,ok:(S,v)=>v>=90}]:
+  [{l:'ضع اللوح المستقطب ثم المحلل',f:S=>S.n=2},{r:[0,90,1,0],l:'دوّر اللوح المحلل',f:(S,v)=>S.th=v,ok:(S,v)=>v>=89}],
+ draw:S=>{const I=S.n===0?1:S.n===1?.5:.5*Math.pow(Math.cos(S.th*Math.PI/180),2);S.I=I;
+  const sheet=(x,ang,l)=>'<ellipse cx="'+x+'" cy="150" rx="26" ry="75" fill="var(--glass)" opacity=".7" stroke="var(--ink)" stroke-width="2"/><g transform="rotate('+ang+' '+x+' 150)"><path d="M'+x+' 100V200" stroke="var(--ink)" stroke-width="3"/></g><text x="'+x+'" y="262" text-anchor="middle" font-size="12">'+l+'</text>';
+  const seg=(x1,x2,i)=>'<rect x="'+x1+'" y="'+(150-10*i-8)+'" width="'+(x2-x1)+'" height="'+(20*i+16)+'" fill="#ffd23f" opacity="'+(.12+.6*i)+'"/>';
+  let o='<circle cx="50" cy="150" r="22" fill="#ffd23f"/><text x="50" y="205" text-anchor="middle" font-size="12">مصدر ضوئي</text>';
+  if(S.n===0)o+=seg(72,520,1);
+  else{o+=seg(72,200,1)+sheet(200,0,mode==='sheets'?'شريحة ١':'اللوح المستقطب');
+   if(S.n===1)o+=seg(226,520,.5);else o+=seg(226,360,.5)+sheet(360,S.th,mode==='sheets'?'شريحة ٢':'اللوح المحلل')+seg(386,520,I)}
+  o+='<rect x="520" y="110" width="40" height="80" rx="6" fill="var(--panel)" stroke="var(--ink)"/><rect x="520" y="'+(190-80*I)+'" width="40" height="'+(80*I)+'" fill="#ffd23f" opacity=".9"/><text x="540" y="215" text-anchor="middle" font-size="12">الشدة</text>';
+  return o},read:S=>'شدة الضوء النافذ: '+Math.round((S.I||1)*100)+'٪'+(S.n===2?' · الزاوية '+S.th+'°':''),h:290})}
+EXPS.push({ch:'الفصل الخامس',nav:'استقطاب موجات الضوء (التورمالين)',q:'س/ اذكر نشاط يوضح استقطاب موجات الضوء؟',
+ tools:['شريحتان من التورمالين','مصدر ضوئي'],
+ steps:['خذ شريحة من التورمالين وضعها في طريق مصدر الضوء.','قم بتدوير الشريحة حول المحور المار من وسطها والعمودي عليها .','ضع شريحتين من التورمالين كما موضح في الشكل.','قم بتثبيت احداهما وتدوير الشريحة الاخرى ببطء حول الحزمة الضوئية ستلاحظ ان شدة الضوء النافذ منها ستتغير.'],
+ concl:'1-ان الضوء غير المستقطب هو موجات مستعرضة يهتز مجالها الكهربائي في الاتجاهات جميعها وبلورة التورمالين تترتب فيها الجزيئات بشكل سلسلة طويلة اذ لا يسمح بمرور الموجات الضوئية الا اذا كان مستوي اهتزاز مجالها الكهربائي عموديا على خط السلسلة بينما تقوم بامتصاص باقي الموجات وهذه العملية تسمى الاستقطاب والموجات الضوئية تسمى موجات ضوئية مستقطبة .<br>2- في حالة الضوء المستقطب يكون تذبذب المجال الكهربائي للموجات الكهرومغناطيسية باتجاه واحد ، اما في حالة الضوء غير المستقطب فيكون تذبذب مجالها الكهربائي باتجاهات عشوائية وفي مستويات متوازية وعمودية على خط انتشار الموجة.',build:polSim('sheets')});
+EXPS.push({ch:'الفصل الخامس',nav:'تأثير المادة المستقطبة في شدة الضوء',q:'س/ اشرح نشاطا يوضح تأثير المادة المستقطبة في شدة الضوء النافذ منها؟',
+ tools:['مصدر ضوئي احادي اللون','شريحتان من مادة التورمالين'],
+ steps:['نضع المصدر الضوئي امام اللوح المستقطب ثم نضع اللوح الثاني المحلل خلفه نلاحظ تناقص شدة الضوء النافذ خلال اللوحين.','نقوم بتدوير اللوح المحلل حتى تنعدم شدة الضوء تماما .(لاحظ الشكل)'],
+ concl:'1- الضوء الاعتيادي النافذ من خلال اللوح المستقطب قد استقطب استوائيا وقلت شدته ، وعند نفوذه من اللوح المحلل قلت شدته اكثر.<br>2- عند تدوير اللوح المحلل وعند وضع معين له نجد ان شدة الضوء تختفي تماما عند النظر من خلاله وهذا يدل على ان الضوء المستقطب قد حجبه المحلل بالكامل (لاحظ الشكل).',build:polSim('analyzer')});
+/* ===== الظاهرة الكهروضوئية ===== */
+EXPS.push({ch:'الفصل السادس',nav:'الظاهرة الكهروضوئية',q:'س/ اشرح نشاط لدراسة الظاهرة الكهروضوئية .',
+ tools:['خلية كهروضوئية','فولطميتر (V)','اميتر (A)','مصدر فولطية مستمرة يمكن تغيير جهده','اسلاك توصيل','مصدر ضوئي'],
+ steps:['نربط الدائرة الكهربائية كما في الشكل (5) .','عند وضع الأنبوبة بالظلام نلاحظ قراءة الاميتر تساوي صفرا أي لا يمر تيار في الدائرة الكهربائية .','عند اضاءة اللوح الباعث بضوء ذي تردد مؤثر نلاحظ انحراف مؤشر الاميتر دلالة على مرور تيار كهربائي في الدائرة ان هذا التيار يظهر نتيجة انبعاث الالكترونات الضوئية من اللوح الباعث (السالب) ليستقبلها اللوح الجامع (الموجب) فينساب التيار الكهروضوئي في الدائرة الكهربائية .','عند زيادة الجهد الموجب للوح الجامع (أي بزيادة فرق الجهد (ΔV) بين اللوحين الجامع والباعث) نلاحظ زيادة التيار الكهروضوئي حتى يصل إلى مقداره الاعظم الثابت وبذلك يستقبل اللوح الجامع كل الالكترونات الضوئية المنبعثة من اللوح الباعث والواصلة إليه ويكون المعدل الزمني للالكترونات الضوئية المنبعثة من اللوح الباعث والواصلة إلى اللوح الجامع مقدارا ثابتا فيسمى التيار في الدائرة الكهربائية في هذه الحالة بتيار الاشباع .','وعند زيادة شدة الضوء الساقط لتردد معين فان تيار الاشباع يزداد فلو تضاعفت شدة الضوء الساقط فان تيار الاشباع يتضاعف ايضا .','في حالة عكس قطبية فولطية المصدر أي في حالة ان يكون اللوح الباعث موجبا واللوح الجامع سالبا و (ΔV) سالبا سوف يهبط التيار إلى قيم اقل لان معظم الالكترونات الضوئية سوف تتنافر مع اللوح الجامع السالب وتصل فقط الالكترونات الضوئية التي لها طاقة حركية اكبر من القيمة (e ΔV) إلى اللوح الجامع . عند زيادة سالبية اللوح الجامع تدريجيا فانه عند قيمة جهد معين (V<sub>s</sub>) أي عندما (ΔV=-V<sub>s</sub>) فاننا نلاحظ ان تيار الدائرة يساوي صفر ، ان هذا الجهد يسمى جهد القطع او الايقاف .'],
+ build:lab({init:()=>({c:0,lit:0,V:0,int:1,vs:3}),
+  steps:[{l:'اربط الدائرة',f:S=>S.c=1},{l:'ضع الأنبوبة بالظلام',f:S=>S.dark=1},{l:'أضئ اللوح الباعث بضوء ذي تردد مؤثر',f:S=>{S.lit=1}},{r:[0,10,0.1,0],l:'زد جهد اللوح الجامع الموجب ΔV',f:(S,v)=>S.V=v,ok:(S,v)=>v>=9},{l:'ضاعف شدة الضوء الساقط',f:S=>S.int=2},{r:[-5,10,0.1,10],l:'اعكس القطبية وزد سالبية اللوح الجامع',f:(S,v)=>S.V=v,ok:(S,v)=>v<=-S.vs}],
+  draw:(S,t)=>{const Is=.5*S.int,V=S.V;let I=!S.lit?0:V>=0?Is*(1-Math.exp(-V/2.2)):Math.max(0,Is*(1+V/S.vs));S.I=I;
+   let o='<path class="wire" d="M150 60H80V260H520V60H450" opacity="'+(S.c?1:.15)+'"/><rect x="150" y="30" width="300" height="60" rx="30" fill="var(--glass)" opacity=".35" stroke="var(--ink)" stroke-width="2"/>'+
+    '<rect x="165" y="35" width="10" height="50" fill="var(--metal)" stroke="var(--plate-n)" stroke-width="2"/><text x="170" y="22" text-anchor="middle" font-size="12">E باعث</text><rect x="425" y="35" width="10" height="50" fill="var(--metal)" stroke="var(--plate-p)" stroke-width="2"/><text x="430" y="22" text-anchor="middle" font-size="12">C جامع</text>';
+   if(S.lit){o+='<path d="M60 60q8-10 16 0t16 0t16 0" transform="translate(40 -30)" stroke="#ffd23f" stroke-width="3" fill="none"/>';
+     const n=Math.round(I*14);for(let i=0;i<n;i++){const ph=((t*(1.2+.1*i)+i*37)%100)/100;o+='<circle cx="'+(180+ph*230)+'" cy="'+(45+(i*13)%35)+'" r="3.5" fill="var(--plate-n)"/>'}}
+   o+=gauge(210,180,48,I,1,'A')+'<text x="210" y="122" text-anchor="middle" font-size="12" class="t-mute">أميتر</text>'+
+    '<circle cx="390" cy="175" r="30" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><text x="390" y="181" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--ink)">V</text><text x="390" y="225" text-anchor="middle" font-size="13">ΔV = '+V.toFixed(1)+'</text>';
+   if(S.dark&&!S.lit)o+='<text x="300" y="130" text-anchor="middle" font-size="14" class="t-mute">ظلام: I = 0</text>';
+   return o},
+  read:S=>S.lit?'I = '+((S.I||0)*100).toFixed(0)+' (وحدة نسبية)  ·  شدة الضوء ×'+S.int+(S.V<0?'  ·  جهد القطع −Vₛ = −'+S.vs:''):''})});
+/* ===== الأطياف ===== */
+function wl2c(w){const h=Math.max(0,Math.min(280,(700-w)*.9));return 'hsl('+h+',95%,55%)'}
+const SPEC={H:[410,434,486,656],Ne:[585,603,614,640,650,693],Hg:[405,436,546,577,579],F:null};
+EXPS.push({ch:'الفصل السابع والثامن',nav:'أنواع الأطياف',q:'س/ وضح بنشاط انواع الاطياف؟',
+ tools:['موشور زجاجي','عدسة مكثفة (لامة) وحاجز ذو شق للحصول على حزمة متوازية تسقط على الموشور','شاشة بيضاء','انابيب تفريغ تحتوي غازات مثل (النيون ، الهيدروجين ، بخار الزئبق)','مصباح كهربائي خيطي','مصدر للتيار الكهربائي'],
+ steps:['نربط الانبوب الذي يحتوي الهيدروجين بالدائرة الكهربائية المناسبة لكي يتوهج غاز الهيدروجين . لاحظ الشكل (10)','ضع الموشور الزجاجي في مسار الحزمة المنبعثة من انبوب غاز الهيدروجين . ثم نغير موقع وزاوية سقوط الحزمة المنبعثة حتى نحصل على اوضح طيف ممكن على الشاشة.','لاحظ شكل ولون الطيف الظاهر على الشاشة .','كرر الخطوات السابقة باستعمال انابيب الغازات الاخرى والمصباح الكهربائي الخيطي.','لاحظ شكل ولون الاطياف المختلفة على الشاشة.'],
+ concl:'ان الطيف الناتج من تحليل الاشعاعات المنبعثة من الغازات يختلف باختلاف نوع الغاز.',
+ build:lab({init:()=>({c:0,pr:0,g:'H',seen:{}}),
+  steps:[{l:'اربط أنبوب الهيدروجين بالدائرة',f:S=>S.c=1},{l:'ضع الموشور في مسار الحزمة',f:S=>S.pr=1},'auto',[{l:'استعمل أنبوب النيون',f:S=>{S.g='Ne';S.seen.Ne=1},ok:S=>S.seen.Ne&&S.seen.Hg&&S.seen.F},{l:'استعمل بخار الزئبق',f:S=>{S.g='Hg';S.seen.Hg=1},ok:S=>S.seen.Ne&&S.seen.Hg&&S.seen.F},{l:'استعمل المصباح الخيطي',f:S=>{S.g='F';S.seen.F=1},ok:S=>S.seen.Ne&&S.seen.Hg&&S.seen.F}],'auto'],
+  draw:S=>{const name={H:'الهيدروجين',Ne:'النيون',Hg:'بخار الزئبق',F:'المصباح الخيطي'}[S.g];
+   let o='<rect x="30" y="130" width="90" height="36" rx="18" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>'+(S.c?'<rect x="34" y="134" width="82" height="28" rx="14" fill="'+(S.g==='H'?'#ff5aa0':S.g==='Ne'?'#ff7a2a':S.g==='Hg'?'#7ad0ff':'#fff3b0')+'" opacity=".85"/>':'')+'<text x="75" y="190" text-anchor="middle" font-size="12">'+name+'</text>';
+   if(S.c)o+='<path d="M120 148H220" stroke="#ffd23f" stroke-width="3" opacity=".7"/>';
+   if(S.pr){o+='<path d="M220 100L250 190L190 190Z" fill="var(--glass)" opacity=".8" stroke="var(--ink)" stroke-width="2"/><text x="220" y="212" text-anchor="middle" font-size="12">موشور</text>';
+     o+='<rect x="440" y="40" width="130" height="230" fill="var(--panel)" stroke="var(--ink)"/><text x="505" y="290" text-anchor="middle" font-size="12">شاشة بيضاء</text>';
+     const wl=SPEC[S.g];if(wl)wl.forEach(w=>{const y=40+(w-400)/300*230;o+='<rect x="440" y="'+(y-1.5)+'" width="130" height="3" fill="'+wl2c(w)+'"/><path d="M250 150L440 '+y+'" stroke="'+wl2c(w)+'" stroke-width="1" opacity=".25"/>'});
+     else for(let w=400;w<700;w+=3)o+='<rect x="440" y="'+(40+(w-400)/300*230)+'" width="130" height="3" fill="'+wl2c(w)+'"/>'}
+   return o},read:S=>S.pr?'طيف '+{H:'الهيدروجين: خطوط',Ne:'النيون: خطوط',Hg:'بخار الزئبق: خطوط',F:'المصباح الخيطي: طيف مستمر'}[S.g]:''})});
+renderNav();open(0);
+$('#navtoggle').onclick=()=>{const n=$('#nav'),o=n.classList.toggle('open');$('#navtoggle').setAttribute('aria-expanded',String(o))};
+</script>
+
+</body></html>
